@@ -1,0 +1,100 @@
+const $ = s => document.querySelector(s);
+const sayfa = $("#sayfa"), detay = $("#detay");
+
+function el(etiket, ozellik = {}, ...icindekiler) {
+  const e = document.createElement(etiket);
+  for (const [k, v] of Object.entries(ozellik)) k.startsWith("on") ? e.addEventListener(k.slice(2), v) : e.setAttribute(k, v);
+  e.append(...icindekiler.filter(x => x || x === 0));
+  return e;
+}
+const kucult = s => s.toLocaleLowerCase("tr");
+const uyar = (o, q) => kucult([o.baslik, o.aciklama, o.donem, o.tarih, o.kod, o.metin].filter(Boolean).join(" ")).includes(kucult(q.trim()));
+
+const videoKart = v => el("button", { class: "kart", onclick: () => ac("video", v.id) },
+  el("span", { class: "resim" }, el("img", { src: v.kapak, alt: "", loading: "lazy" }), v.ornek && el("span", { class: "ornek" }, "Örnek"), el("span", { class: "sure" }, v.sure)),
+  el("span", { class: "isim" }, v.baslik));
+const belgeKart = b => el("button", { class: "kart belge", onclick: () => ac("belge", b.id) },
+  el("span", { class: "resim" }, el("img", { src: b.gorsel, alt: "", loading: "lazy" })),
+  el("span", { class: "isim" }, b.baslik), el("span", { class: "alt" }, b.donem));
+
+function ac(tur, id) {
+  const kapat = el("button", { class: "kapat", "aria-label": "Kapat", onclick: () => detay.close() }, "×");
+  const bilgi = el("div", { class: "bilgi" });
+  let ust, baslik;
+  const serit = (ad, kartlar) => kartlar.length ? [el("h3", {}, ad), el("div", { class: "izgara" }, ...kartlar)] : [];
+  if (tur === "video") {
+    const v = VIDEOLAR.find(x => x.id === id); if (!v) return;
+    baslik = v.baslik;
+    ust = el("div", { class: "sahne" }, ...(v.youtube
+      ? [el("iframe", { src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.youtube), title: v.baslik, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: "", referrerpolicy: "strict-origin-when-cross-origin" })]
+      : [el("img", { src: v.kapak, alt: "" }), el("p", {}, "Video yakında")]));
+    bilgi.append(el("h2", { id: "detay-baslik" }, baslik), el("p", {}, v.aciklama),
+      ...serit("Bu videodaki belgeler", BELGELER.filter(b => (v.belgeler || []).includes(b.id)).map(belgeKart)));
+  } else {
+    const b = BELGELER.find(x => x.id === id); if (!b) return;
+    baslik = b.baslik;
+    ust = el("div", { class: "kagit" }, el("a", { href: b.gorsel, target: "_blank", rel: "noopener", "aria-label": "Belgeyi tam boy aç" }, el("img", { src: b.gorsel, alt: b.baslik })));
+    const satir = (a, d) => [el("dt", {}, a), el("dd", {}, d || (b.ornek ? "Eklenecek" : "Belirtilmemiş"))];
+    bilgi.append(el("h2", { id: "detay-baslik" }, baslik),
+      el("dl", {}, ...satir("Dönem", b.donem), ...satir("Tarih", b.tarih), ...satir("Arşiv kodu", b.kod)),
+      el("p", {}, b.aciklama), ...(b.metin ? [el("h3", {}, "Günümüz Türkçesi"), el("p", {}, b.metin)] : []),
+      ...serit("Bu belgenin geçtiği videolar", VIDEOLAR.filter(v => (v.belgeler || []).includes(b.id)).map(videoKart)));
+  }
+  detay.replaceChildren(kapat, ust, bilgi);
+  if (!detay.open) detay.showModal();
+  detay.scrollTop = 0; kapat.focus({ preventScroll: true });
+}
+detay.addEventListener("click", e => { if (e.target === detay) detay.close(); });
+detay.addEventListener("close", () => detay.replaceChildren());
+
+function anaSayfa() {
+  const o = ONE_CIKAN;
+  const bolum = (ad, kartlar) => el("section", {}, el("h2", {}, ad), el("div", { class: "serit" }, ...kartlar));
+  const izle = el("button", { class: "dugme ana", onclick: () => ac("video", o.video) }, "İzle");
+  izle.insertAdjacentHTML("afterbegin", '<svg width="18" height="20" aria-hidden="true"><path d="M0 0L18 10L0 20Z" fill="currentColor"/></svg>');
+  sayfa.replaceChildren(
+    el("div", { class: "tanitim" }, el("img", { src: "gorseller/kapak.svg", alt: "" }),
+      el("div", {}, el("h1", {}, o.baslik), el("p", {}, o.metin),
+        el("div", { class: "dugmeler" }, izle, el("a", { class: "dugme", href: "#/belgeler/" + encodeURIComponent(o.donem) }, "Belgeleri gör")))),
+    bolum("Videolar", VIDEOLAR.map(videoKart)), bolum("Belgeler", BELGELER.map(belgeKart)));
+}
+function videolar() {
+  sayfa.replaceChildren(el("div", { class: "liste" }, el("h1", {}, "Videolar"), el("div", { class: "izgara" }, ...VIDEOLAR.map(videoKart))));
+}
+function belgeler(secili) {
+  const donemler = ["Tümü", ...new Set(BELGELER.map(b => b.donem))];
+  let donem = donemler.includes(secili) ? secili : "Tümü";
+  const izgara = el("div", { class: "izgara" }), bos = el("p", { class: "bos", role: "status" });
+  const giris = el("input", { type: "search", placeholder: "Belgelerde ara", "aria-label": "Belgelerde ara", oninput: ciz });
+  const dugmeler = donemler.map(d => el("button", { onclick: () => { donem = d; ciz(); } }, d));
+  function ciz() {
+    dugmeler.forEach(b => b.setAttribute("aria-pressed", b.textContent === donem));
+    const sonuc = BELGELER.filter(b => (donem === "Tümü" || b.donem === donem) && uyar(b, giris.value));
+    izgara.replaceChildren(...sonuc.map(belgeKart));
+    bos.textContent = sonuc.length ? "" : "Aramana uyan belge yok. Başka bir kelime ya da dönem dene.";
+  }
+  sayfa.replaceChildren(el("div", { class: "liste" }, el("h1", {}, "Belgeler"), el("div", { class: "arac" }, ...dugmeler), giris, izgara, bos));
+  ciz();
+}
+function ara() {
+  const izgara = el("div", { class: "izgara" }), bos = el("p", { class: "bos", role: "status" });
+  const giris = el("input", { type: "search", placeholder: "Video ya da belge ara", "aria-label": "Video ya da belge ara", oninput: ciz });
+  function ciz() {
+    const q = giris.value.trim();
+    const k = q ? [...VIDEOLAR.filter(v => uyar(v, q)).map(videoKart), ...BELGELER.filter(b => uyar(b, q)).map(belgeKart)] : [];
+    izgara.replaceChildren(...k);
+    bos.textContent = q && !k.length ? "Sonuç yok. Başka bir kelime dene." : "";
+  }
+  sayfa.replaceChildren(el("div", { class: "liste" }, el("h1", { style: "margin-bottom:22px" }, "Ara"), giris, izgara, bos));
+  giris.focus();
+}
+function yonlendir() {
+  if (detay.open) detay.close();
+  const [, yol = "", ek = ""] = location.hash.split("/");
+  document.querySelectorAll("nav a").forEach(a => a.hash === "#/" + yol ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  let secim = ""; try { secim = decodeURIComponent(ek); } catch {}
+  ({ videolar, belgeler: () => belgeler(secim), ara }[yol] || anaSayfa)();
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", yonlendir);
+yonlendir();
