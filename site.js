@@ -7,6 +7,7 @@ function el(etiket, ozellik = {}, ...icindekiler) {
   e.append(...icindekiler.filter(x => x || x === 0));
   return e;
 }
+const adres = s => s.toLocaleLowerCase("tr").replace(/[ışğüöç]/g, h => "isguoc"["ışğüöç".indexOf(h)]).replace(/[^a-z0-9]+/g, "-");
 const kucult = s => s.toLocaleLowerCase("tr");
 const uyar = (o, q) => kucult([o.baslik, o.aciklama, o.donem, o.tarih, o.kod, o.metin].filter(Boolean).join(" ")).includes(kucult(q.trim()));
 
@@ -55,7 +56,7 @@ function anaSayfa() {
   sayfa.replaceChildren(
     el("div", { class: "tanitim" }, el("img", { src: "gorseller/kapak.svg", alt: "" }),
       el("div", {}, el("h1", {}, o.baslik), el("p", {}, o.metin),
-        el("div", { class: "dugmeler" }, izle, el("a", { class: "dugme", href: "#/belgeler/" + encodeURIComponent(o.donem) }, "Belgeleri gör")))),
+        el("div", { class: "dugmeler" }, izle, el("a", { class: "dugme", href: "#belgeler-" + adres(o.donem) }, "Belgeleri gör")))),
     bolum("Videolar", VIDEOLAR.map(videoKart)), bolum("Belgeler", BELGELER.map(belgeKart)));
 }
 function videolar() {
@@ -63,7 +64,7 @@ function videolar() {
 }
 function belgeler(secili) {
   const donemler = ["Tümü", ...new Set(BELGELER.map(b => b.donem))];
-  let donem = donemler.includes(secili) ? secili : "Tümü";
+  let donem = donemler.find(d => adres(d) === secili) || "Tümü";
   const izgara = el("div", { class: "izgara" }), bos = el("p", { class: "bos", role: "status" });
   const giris = el("input", { type: "search", placeholder: "Belgelerde ara", "aria-label": "Belgelerde ara", oninput: ciz });
   const dugmeler = donemler.map(d => el("button", { onclick: () => { donem = d; ciz(); } }, d));
@@ -90,9 +91,8 @@ function ara() {
 }
 function yonlendir() {
   if (detay.open) detay.close();
-  const [, yol = "", ek = ""] = location.hash.split("/");
-  document.querySelectorAll("nav a").forEach(a => a.hash === "#/" + yol ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  let secim = ""; try { secim = decodeURIComponent(ek); } catch {}
+  const [, yol = "", secim = ""] = location.hash.match(/^#([a-z]+)-?(.*)$/) || [];
+  document.querySelectorAll("nav a").forEach(a => a.hash === "#" + yol ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   ({ videolar, belgeler: () => belgeler(secim), ara }[yol] || anaSayfa)();
   scrollTo(0, 0);
 }
