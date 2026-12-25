@@ -1,0 +1,14 @@
+{
+  "perde-arsivi": {
+    "kod": 3,
+    "surum": "1.2",
+    "dosya": "perde-arsivi.apk",
+    "sha256": "6cea4ad01e6ec1e9d474376264c637f9308451d21676da8e01c008084b21e53e"
+  },
+  "yonetici": {
+    "kod": 5,
+    "surum": "1.4",
+    "dosya": "perde-arsivi-yonetici.apk",
+    "sha256": "5006d8ea418ee5726b8884f346ad590db027c4169a551e5e2bc9e8bb1076665c"
+  }
+}
