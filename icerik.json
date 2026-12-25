@@ -13,7 +13,7 @@
       "sure": "13:25",
       "kapak": "https://i.ytimg.com/vi/RcvKNxBjWTY/hqdefault.jpg",
       "youtube": "RcvKNxBjWTY",
-      "aciklama": "",
+      "aciklama": "Yalçın Şahin’in yönettiği belgesel.",
       "belgeler": [],
       "tur": "film"
     },
@@ -23,7 +23,7 @@
       "sure": "1:35",
       "kapak": "https://i.ytimg.com/vi/Qo89Zj_LabM/hqdefault.jpg",
       "youtube": "Qo89Zj_LabM",
-      "aciklama": "Yönetmenliğini Yaptığım Kısa Film",
+      "aciklama": "Yalçın Şahin’in yönettiği kısa film.",
       "belgeler": [],
       "tur": "film",
       "yapayZeka": false
@@ -31,14 +31,14 @@
   ],
   "belgeler": [
     {
-      "id": "ataturk-un-cenaze-ait-goruntulerinin-yasaklanmasi",
-      "baslik": "Atatürk'ün Cenaze Ait Görüntülerinin Yasaklanması",
+      "id": "ataturk-cenaze-filmi-halep-yasagi",
+      "baslik": "Atatürk’ün Cenaze Töreni Filminin Halep’te Yasaklanması",
       "donem": "Cumhuriyet",
-      "tarih": "15.11.1939",
+      "tarih": "15 Şubat 1939",
       "kaynak": "Devlet Arşivleri, Cumhuriyet Arşivi",
-      "kod": "",
+      "kod": "030.10 / 1.4.17",
       "metin": "",
-      "aciklama": "Arşiv Belgeleri",
+      "aciklama": "Dahiliye Vekâleti’nin Başvekâlete bildirdiğine göre, Atatürk’ün cenaze törenini gösteren film Halep’te halktan büyük ilgi görünce Fransız delegesi gösterimi engelledi.",
       "gorsel": "gorseller/ataturk-un-cenaze-ait-goruntulerinin-yasaklanmasi-my34v95j.jpg",
       "kucuk": "gorseller/ataturk-un-cenaze-ait-goruntulerinin-yasaklanmasi-my34v95j-kucuk.jpg"
     },
@@ -52,7 +52,7 @@
       "gorsel": "gorseller/ogretici-filmler-kanunu-1937.jpg",
       "kucuk": "gorseller/ogretici-filmler-kanunu-1937-kucuk.jpg",
       "metin": "",
-      "aciklama": "Arşiv Belgeleri"
+      "aciklama": "3122 sayılı bu kanun, sinemalara asıl filmin yanında öğretici ya da teknik bir film gösterme zorunluluğu getirir ve bu tür filmlerin ülkeye vergisiz girmesini sağlar."
     }
   ],
   "hakkimda": [
