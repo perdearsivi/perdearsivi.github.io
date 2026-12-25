@@ -15,7 +15,7 @@ const videoKart = v => el("button", { class: "kart", onclick: () => ac("video", 
   el("span", { class: "resim" }, el("img", { src: v.kapak, alt: "", loading: "lazy" }), v.ornek && el("span", { class: "ornek" }, "Örnek"), el("span", { class: "sure" }, v.sure)),
   el("span", { class: "isim" }, v.baslik));
 const belgeKart = b => el("button", { class: "kart belge", onclick: () => ac("belge", b.id) },
-  el("span", { class: "resim" }, el("img", { src: b.gorsel, alt: "", loading: "lazy" })),
+  el("span", { class: "resim" }, el("img", { src: b.kucuk || b.gorsel, alt: "", loading: "lazy" })),
   el("span", { class: "isim" }, b.baslik), el("span", { class: "alt" }, b.donem));
 
 function ac(tur, id) {
@@ -37,7 +37,7 @@ function ac(tur, id) {
     ust = el("div", { class: "kagit" }, el("a", { href: b.gorsel, target: "_blank", rel: "noopener", "aria-label": "Belgeyi tam boy aç" }, el("img", { src: b.gorsel, alt: b.baslik })));
     const satir = (a, d) => [el("dt", {}, a), el("dd", {}, d || (b.ornek ? "Eklenecek" : "Belirtilmemiş"))];
     bilgi.append(el("h2", { id: "detay-baslik" }, baslik),
-      el("dl", {}, ...satir("Dönem", b.donem), ...satir("Tarih", b.tarih), ...satir("Arşiv kodu", b.kod)),
+      el("dl", {}, ...satir("Dönem", b.donem), ...satir("Tarih", b.tarih), ...(b.kaynak ? satir("Kaynak", b.kaynak) : []), ...satir("Arşiv kodu", b.kod)),
       el("p", {}, b.aciklama), ...(b.metin ? [el("h3", {}, "Günümüz Türkçesi"), el("p", {}, b.metin)] : []),
       ...serit("Bu belgenin geçtiği videolar", VIDEOLAR.filter(v => (v.belgeler || []).includes(b.id)).map(videoKart)));
   }

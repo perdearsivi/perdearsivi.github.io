@@ -10,6 +10,7 @@ const VIDEOLAR = [
 ];
 
 const BELGELER = [
+  { id: "ogretici-filmler-kanunu", baslik: "Öğretici ve Teknik Filmler Hakkında Kanun", donem: "Cumhuriyet", tarih: "10 Şubat 1937", kaynak: "Devlet Arşivleri, Cumhuriyet Arşivi", kod: "", gorsel: "gorseller/ogretici-filmler-kanunu-1937.jpg", kucuk: "gorseller/ogretici-filmler-kanunu-1937-kucuk.jpg", metin: "", aciklama: "3122 sayılı bu kanun, sinemalara asıl filmin yanında öğretici ya da teknik bir film gösterme zorunluluğu getirir ve bu tür filmlerin ülkeye vergisiz girmesini sağlar." },
   { id: "gosterim-izni", baslik: "Gösterim izni", donem: "Osmanlı", tarih: "", kod: "", gorsel: "gorseller/ornek-belge-1.svg", metin: "", aciklama: "Bu alana belgenin açıklaması gelecek.", ornek: true },
   { id: "salon-ruhsati", baslik: "Salon ruhsatı", donem: "Osmanlı", tarih: "", kod: "", gorsel: "gorseller/ornek-belge-2.svg", metin: "", aciklama: "Bu alana belgenin açıklaması gelecek.", ornek: true },
   { id: "film-denetimi", baslik: "Film denetimi", donem: "Cumhuriyet", tarih: "", kod: "", gorsel: "gorseller/ornek-belge-3.svg", metin: "", aciklama: "Bu alana belgenin açıklaması gelecek.", ornek: true },
