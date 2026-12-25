@@ -54,21 +54,22 @@ const YAKINDA = "İlk arşiv videosu yakında burada.";
 function anaSayfa() {
   const o = ONE_CIKAN;
   const bolum = (ad, kartlar) => el("section", {}, el("h2", {}, ad), kartlar.length ? el("div", { class: "serit" }, ...kartlar) : el("p", { class: "yakinda" }, YAKINDA));
+  const arsiv = VIDEOLAR.filter(v => !filmMi(v)), film = VIDEOLAR.filter(filmMi);
+  const arsivBolumu = bolum("Videolar", arsiv.map(videoKart)), filmBolumu = film.length ? [bolum("Belgesel ve Filmler", film.map(videoKart))] : [];
   const izle = el("button", { class: "dugme ana", onclick: () => ac("video", o.video) }, "İzle");
   izle.insertAdjacentHTML("afterbegin", '<svg width="18" height="20" aria-hidden="true"><path d="M0 0L18 10L0 20Z" fill="currentColor"/></svg>');
   sayfa.replaceChildren(
     el("div", { class: "tanitim" }, el("img", { src: "gorseller/kapak.svg", alt: "" }),
       el("div", {}, el("h1", {}, o.baslik), el("p", {}, o.metin),
         el("div", { class: "dugmeler" }, o.video && izle, el("a", { class: o.video ? "dugme" : "dugme ana", href: o.donem ? "#belgeler-" + adres(o.donem) : "#belgeler" }, "Belgeleri gör")))),
-    bolum("Arşiv videoları", VIDEOLAR.filter(v => !filmMi(v)).map(videoKart)), ...(VIDEOLAR.some(filmMi) ? [bolum("Filmlerim", VIDEOLAR.filter(filmMi).map(videoKart))] : []), bolum("Belgeler", BELGELER.map(belgeKart)));
+    ...(arsiv.length ? [arsivBolumu, ...filmBolumu] : [...filmBolumu, arsivBolumu]), bolum("Belgeler", BELGELER.map(belgeKart)));
 }
-function videolar() {
-  const arsiv = VIDEOLAR.filter(v => !filmMi(v)), film = VIDEOLAR.filter(filmMi);
-  const grup = (ad, not, kartlar) => [el("h2", { class: "grup" }, ad), el("p", { class: "gruptan" }, not), kartlar.length ? el("div", { class: "izgara" }, ...kartlar.map(videoKart)) : el("p", { class: "bos" }, YAKINDA)];
-  sayfa.replaceChildren(el("div", { class: "liste" }, el("h1", {}, "Videolar"),
-    ...grup("Arşiv videoları", "Arşiv belgelerinden hazırlanan kısa anlatımlar.", arsiv),
-    ...(film.length ? grup("Filmlerim", "Yalçın Şahin’in yönettiği filmler.", film) : [])));
+function videoSayfasi(baslik, not, liste, bosYazi) {
+  sayfa.replaceChildren(el("div", { class: "liste" }, el("h1", {}, baslik), el("p", { class: "gruptan" }, not),
+    liste.length ? el("div", { class: "izgara" }, ...liste.map(videoKart)) : el("p", { class: "bos" }, bosYazi)));
 }
+const videolar = () => videoSayfasi("Videolar", "Arşiv belgelerinden hazırlanan kısa anlatımlar.", VIDEOLAR.filter(v => !filmMi(v)), YAKINDA);
+const filmler = () => videoSayfasi("Belgesel ve Filmler", "Yalçın Şahin’in yönettiği belgesel ve filmler.", VIDEOLAR.filter(filmMi), "Henüz film eklenmedi.");
 function belgeler(secili) {
   const donemler = ["Tümü", ...new Set(BELGELER.map(b => b.donem))];
   let donem = donemler.find(d => adres(d) === secili) || "Tümü";
@@ -103,7 +104,7 @@ function yonlendir() {
   if (detay.open) detay.close();
   const [, yol = "", secim = ""] = location.hash.match(/^#([a-z]+)-?(.*)$/) || [];
   document.querySelectorAll("nav a").forEach(a => a.hash === "#" + yol ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  ({ videolar, belgeler: () => belgeler(secim), hakkimda, ara }[yol] || anaSayfa)();
+  ({ videolar, filmler, belgeler: () => belgeler(secim), hakkimda, ara }[yol] || anaSayfa)();
   scrollTo(0, 0);
 }
 addEventListener("hashchange", yonlendir);

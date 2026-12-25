@@ -7,7 +7,8 @@ const VIDEOLAR = [
     "kapak": "https://i.ytimg.com/vi/RcvKNxBjWTY/hqdefault.jpg",
     "youtube": "RcvKNxBjWTY",
     "aciklama": "",
-    "belgeler": []
+    "belgeler": [],
+    "tur": "film"
   },
   {
     "id": "nefes",

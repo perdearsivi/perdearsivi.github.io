@@ -25,7 +25,7 @@ section{padding:0 0 34px;position:relative;z-index:2}
 section h2{font-size:27px;padding:0 var(--kenar)}
 .serit{display:flex;gap:14px;overflow-x:auto;padding:14px var(--kenar) 16px;scroll-padding:var(--kenar);scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#4a3d35 transparent}
 .serit .kart{flex:0 0 clamp(230px,20.2vw,340px);scroll-snap-align:start}
-.grup{font-size:27px;margin-top:38px}.gruptan{color:var(--soluk)}.bilgi .yz{color:var(--soluk);font-size:16px}
+.gruptan{margin-top:10px;color:var(--soluk)}.bilgi .yz{color:var(--soluk);font-size:16px}
 .yakinda{padding:10px var(--kenar) 0;color:var(--soluk)}
 .kart{display:block;width:100%;align-self:start}
 .resim{display:block;position:relative;border-radius:5px;overflow:hidden;aspect-ratio:290/164;transition:transform .2s}
@@ -53,7 +53,7 @@ dialog::backdrop{background:#000c}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 18px;margin-top:14px}dt{color:var(--soluk)}dd{margin:0}
 .kapat{position:sticky;top:10px;float:right;z-index:5;margin:10px 10px -58px 0;width:48px;height:48px;border-radius:50%;background:#0d0a0ae6;display:grid;place-items:center;font-size:28px;line-height:1}
 @media(max-width:760px){
- header{flex-wrap:wrap;gap:0 16px;padding-block:10px}nav{order:3;width:100%;gap:24px}nav a{font-size:17px}
+ header{flex-wrap:wrap;gap:0 16px;padding-block:10px}nav{order:3;width:100%;gap:clamp(9px,2.8vw,24px)}nav a{font-size:clamp(13px,3.9vw,17px);white-space:nowrap}
  .tanitim{display:block;padding:calc(min(66vw,400px) + 64px) var(--kenar) 40px;min-height:0}
  .tanitim>img{top:88px;height:min(82vw,500px);object-position:68% 50%}
  .tanitim:after{top:88px;bottom:auto;height:calc(min(82vw,500px) + 1px);background:linear-gradient(0deg,var(--zemin) 4%,transparent 45%),linear-gradient(var(--zemin),transparent 14%)}
