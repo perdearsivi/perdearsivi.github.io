@@ -24,6 +24,18 @@ const VIDEOLAR = [
 ];
 const BELGELER = [
   {
+    "id": "ataturk-un-cenaze-ait-goruntulerinin-yasaklanmasi",
+    "baslik": "Atatürk'ün Cenaze Ait Görüntülerinin Yasaklanması",
+    "donem": "Cumhuriyet",
+    "tarih": "15.11.1939",
+    "kaynak": "Devlet Arşivleri, Cumhuriyet Arşivi",
+    "kod": "",
+    "metin": "",
+    "aciklama": "Arşiv Belgeleri",
+    "gorsel": "gorseller/ataturk-un-cenaze-ait-goruntulerinin-yasaklanmasi-my34v95j.jpg",
+    "kucuk": "gorseller/ataturk-un-cenaze-ait-goruntulerinin-yasaklanmasi-my34v95j-kucuk.jpg"
+  },
+  {
     "id": "ogretici-filmler-kanunu",
     "baslik": "Öğretici ve Teknik Filmler Hakkında Kanun",
     "donem": "Cumhuriyet",
