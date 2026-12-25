@@ -53,12 +53,20 @@ dialog::backdrop{background:#000c}
 .bilgi{padding:22px clamp(18px,4vw,34px) 32px}.bilgi h2{font-size:32px;line-height:1.15}.bilgi h3{font-size:19px;font-weight:600;margin:26px 0 0}.bilgi p{margin-top:10px;max-width:65ch}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 18px;margin-top:14px}dt{color:var(--soluk)}dd{margin:0}
 .kapat{position:sticky;top:10px;float:right;z-index:5;margin:10px 10px -58px 0;width:48px;height:48px;border-radius:50%;background:#0d0a0ae6;display:grid;place-items:center;font-size:28px;line-height:1}
+.kitaplar{grid-template-columns:repeat(auto-fill,minmax(min(46%,190px),1fr))}.kitaplar .kart{max-width:260px}
+.kitapkart .resim{aspect-ratio:2/3}
+.kitap{display:flex;gap:clamp(24px,4vw,56px);align-items:flex-start}.kitap>img{width:min(38%,340px);height:auto;border-radius:5px}.kitap .dugme{margin-top:28px}
 @media(max-width:760px){
+ .kitap{display:block}.kitap>img{display:block;width:min(70vw,300px);margin-bottom:26px}
  header{flex-wrap:wrap;gap:0 16px;padding-block:10px}nav{order:3;width:100%;gap:clamp(9px,2.8vw,24px)}nav a{font-size:clamp(13px,3.9vw,17px);white-space:nowrap}
  .tanitim{display:block;padding:calc(min(66vw,400px) + 64px) var(--kenar) 40px;min-height:0}
  .tanitim>img{top:88px;height:min(82vw,500px);object-position:68% 50%}
  .tanitim:after{top:88px;bottom:auto;height:calc(min(82vw,500px) + 1px);background:linear-gradient(0deg,var(--zemin) 4%,transparent 45%),linear-gradient(var(--zemin),transparent 14%)}
  .tanitim>div{width:auto;padding-top:20px}.tanitim p{margin:14px 0 22px}
  .serit .kart{flex-basis:68vw}
+}
+@media(max-width:480px){
+ nav{flex-wrap:wrap;gap:0 18px}nav a{font-size:16px;padding:5px 0}
+ .tanitim{padding-top:calc(min(66vw,400px) + 96px)}.tanitim>img,.tanitim:after{top:124px}.liste{padding-top:150px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

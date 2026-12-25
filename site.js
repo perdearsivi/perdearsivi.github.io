@@ -21,6 +21,13 @@ const belgeKart = b => el("button", { class: "kart belge", onclick: () => ac("be
   el("span", { class: "resim" }, el("img", { src: b.kucuk || b.gorsel, alt: "", loading: "lazy" })),
   el("span", { class: "isim" }, b.baslik), el("span", { class: "alt" }, b.donem));
 
+const kitapKart = b => el("a", { class: "kart kitapkart", href: "kitap/" + b.id + "/" },
+  el("span", { class: "resim" }, el("img", { src: b.kapak, alt: "", loading: "lazy" })),
+  el("span", { class: "isim" }, b.baslik), el("span", { class: "alt" }, [b.tur, b.yayinevi].filter(Boolean).join(", ")));
+let kitapListesi = typeof KITAPLAR === "undefined" ? [] : KITAPLAR;
+// Eski yönetici uygulaması icerik.js'e kitapları yazmaz; o durumda asıl kaynaktan okunur.
+if (typeof KITAPLAR === "undefined") fetch("icerik.json").then(r => r.json()).then(i => { kitapListesi = i.kitaplar || []; if (location.hash === "#kitaplar") kitaplar(); }).catch(() => {});
+
 function ac(tur, id) {
   const kapat = el("button", { class: "kapat", "aria-label": "Kapat", onclick: () => detay.close() }, "×");
   const bilgi = el("div", { class: "bilgi" });
@@ -71,6 +78,10 @@ function videoSayfasi(baslik, not, liste, bosYazi) {
 }
 const videolar = () => videoSayfasi("Videolar", "Arşiv belgelerinden hazırlanan kısa anlatımlar.", VIDEOLAR.filter(v => !filmMi(v)), YAKINDA);
 const filmler = () => videoSayfasi("Belgesel ve Filmler", "Yalçın Şahin’in yönettiği belgesel ve filmler.", VIDEOLAR.filter(filmMi), "Henüz film eklenmedi.");
+function kitaplar() {
+  sayfa.replaceChildren(el("div", { class: "liste" }, el("h1", {}, "Kitaplar"), el("p", { class: "gruptan" }, "Yalçın Şahin’in kitapları."),
+    kitapListesi.length ? el("div", { class: "izgara kitaplar" }, ...kitapListesi.map(kitapKart)) : el("p", { class: "bos" }, "Henüz kitap eklenmedi.")));
+}
 function belgeler(secili) {
   const donemler = ["Tümü", ...new Set(BELGELER.map(b => b.donem))];
   let donem = donemler.find(d => adres(d) === secili) || "Tümü";
@@ -88,10 +99,10 @@ function belgeler(secili) {
 }
 function ara() {
   const izgara = el("div", { class: "izgara" }), bos = el("p", { class: "bos", role: "status" });
-  const giris = el("input", { type: "search", placeholder: "Video ya da belge ara", "aria-label": "Video ya da belge ara", oninput: ciz });
+  const giris = el("input", { type: "search", placeholder: "Video, belge ya da kitap ara", "aria-label": "Video, belge ya da kitap ara", oninput: ciz });
   function ciz() {
     const q = giris.value.trim();
-    const k = q ? [...VIDEOLAR.filter(v => uyar(v, q)).map(videoKart), ...BELGELER.filter(b => uyar(b, q)).map(belgeKart)] : [];
+    const k = q ? [...VIDEOLAR.filter(v => uyar(v, q)).map(videoKart), ...BELGELER.filter(b => uyar(b, q)).map(belgeKart), ...kitapListesi.filter(b => uyar(b, q)).map(kitapKart)] : [];
     izgara.replaceChildren(...k);
     bos.textContent = q && !k.length ? "Sonuç yok. Başka bir kelime dene." : "";
   }
@@ -105,7 +116,7 @@ function yonlendir() {
   if (detay.open) detay.close();
   const [, yol = "", secim = ""] = location.hash.match(/^#([a-z]+)-?(.*)$/) || [];
   document.querySelectorAll("nav a").forEach(a => a.hash === "#" + yol ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  ({ videolar, filmler, belgeler: () => belgeler(secim), hakkimda, ara }[yol] || anaSayfa)();
+  ({ videolar, filmler, kitaplar, belgeler: () => belgeler(secim), hakkimda, ara }[yol] || anaSayfa)();
   scrollTo(0, 0);
 }
 addEventListener("hashchange", yonlendir);

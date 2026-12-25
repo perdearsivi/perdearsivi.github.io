@@ -28,13 +28,13 @@ function sayfa({ yol, baslik, ozet, resim, govde, veri }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Gelasio:wght@700&display=swap">
-<link rel="stylesheet" href="${ust}stil.css?v=10">
+<link rel="stylesheet" href="${ust}stil.css?v=11">
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...veri, url: adres }).replace(/</g, "\\u003c")}</script>
 </head>
 <body>
 <header>
   <a class="ad" href="${ust}">Perde Arşivi</a>
-  <nav><a href="${ust}#videolar">Videolar</a><a href="${ust}#belgeler">Belgeler</a><a href="${ust}#filmler">Belgesel ve Filmler</a><a href="${ust}#hakkimda">Hakkımda</a></nav>
+  <nav><a href="${ust}#videolar">Videolar</a><a href="${ust}#belgeler">Belgeler</a><a href="${ust}#filmler">Belgesel ve Filmler</a><a href="${ust}#kitaplar">Kitaplar</a><a href="${ust}#hakkimda">Hakkımda</a></nav>
 </header>
 <main class="liste metin">
 ${govde(ust)}
@@ -59,6 +59,15 @@ for (const b of icerik.belgeler.filter(b => !b.ornek)) adresler.push(sayfa({
 <p>${k(b.aciklama)}</p>${b.metin ? `\n<h2>Günümüz Türkçesi</h2>\n<p>${k(b.metin)}</p>` : ""}
 <a class="tamboy" href="${ust}${b.gorsel}"><img src="${ust}${b.gorsel}" alt="${k(b.baslik)}, belgenin taranmış görüntüsü"></a>`
 }));
+for (const b of icerik.kitaplar || []) adresler.push(sayfa({
+  yol: `kitap/${b.id}/`, baslik: `${b.baslik}, ${b.yazar}`, ozet: b.aciklama, resim: b.kapak,
+  veri: { "@type": "Book", name: b.baslik, author: { "@type": "Person", name: b.yazar }, description: b.aciklama, image: KOK + b.kapak, inLanguage: "tr", genre: b.tur, ...(b.yayinevi && { publisher: { "@type": "Organization", name: b.yayinevi } }), ...(b.isbn && { isbn: b.isbn }), ...(b.sayfa && { numberOfPages: b.sayfa }), ...(b.yil && { datePublished: String(b.yil) }) },
+  govde: ust => `<div class="kitap"><img src="${ust}${b.kapak}" alt="${k(b.baslik)} kitabının kapağı">
+<div><h1>${k(b.baslik)}</h1>
+<p>${k(b.aciklama)}</p>
+<dl>${[["Yazar", b.yazar], ["Tür", b.tur], ["Yayınevi", b.yayinevi], ["Yıl", b.yil], ["Sayfa", b.sayfa], ["ISBN", b.isbn]].filter(x => x[1]).map(([a, d]) => `<dt>${a}</dt><dd>${k(d)}</dd>`).join("")}</dl>${b.satis ? `
+<a class="dugme ana" href="${k(b.satis)}" target="_blank" rel="noopener">Satın al</a>` : ""}</div></div>`
+}));
 dosyalar["sitemap.xml"] = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${adresler.map(a => `  <url><loc>${a}</loc></url>`).join("\n")}
@@ -70,6 +79,7 @@ const VIDEOLAR = ${js(icerik.videolar)};
 const BELGELER = ${js(icerik.belgeler)};
 const ONE_CIKAN = ${js(icerik.oneCikan)};
 const HAKKIMDA = ${js(icerik.hakkimda)};
+const KITAPLAR = ${js(icerik.kitaplar || [])};
 `;
 return dosyalar;
 }

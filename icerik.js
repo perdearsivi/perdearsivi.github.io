@@ -62,3 +62,18 @@ const HAKKIMDA = [
   "Edebiyat ve sinema tarihi alanlarında da çalışan Şahin’in eserleri arasında “Türkiye’de Sinema Evreleri 1923-1950” ve “Türkiye’de Sinema Evreleri 1950-1980” adlı araştırma kitapları, “Devrim”, “Yalnız” ve “İsyan” adlı romanlar ile “Anlatıcılar” ve “İki Dizge” adlı köşe yazısı derlemeleri bulunmaktadır. Birebir TV ve Kastamonu Açıksöz Haber platformlarında düzenli köşe yazarlığı yapmış, Batı Yakası platformunda içerik üretmiştir. Çeşitli kitap fuarlarına yazar olarak katılmış; edebiyat-sinema ilişkisi, sosyal medya güvenliği ve sosyal medya okuryazarlığı üzerine sunumlar yapmıştır.",
   "Radyo, Televizyon ve Sinema Kalite Temsilciliği görevini sürdüren Şahin, E-Spor Topluluğu ile Medya ve İletişim Topluluğu’nda yönetim kurulu üyeliği yapmıştır. Kasım 2026’da seçildiği İletişim Fakültesi Birim Kalite Üst Komisyonu öğrenci üyeliği de devam etmektedir. Çalışmalarında Adobe Premiere Pro, vMix, Canva ve kamera kullanmaktadır."
 ];
+const KITAPLAR = [
+  {
+    "id": "yalniz",
+    "baslik": "Yalnız",
+    "yazar": "Yalçın Şahin",
+    "tur": "Roman",
+    "yayinevi": "Eks Yayıncılık",
+    "yil": "",
+    "sayfa": 80,
+    "isbn": "9786256179905",
+    "kapak": "gorseller/kitap-yalniz.jpg",
+    "aciklama": "Ahmet, haksızlığa göz yumamayan bir adamdır. Merhametini kaybetmeden adaleti ararken hem güçlülerle hem de kendi yalnızlığıyla yüzleşir. Yalnız, aşkın ve vicdanın sınandığı bir hayat mücadelesinin romanı.",
+    "satis": "https://www.hepsiburada.com/yalniz-yalcin-sahin-pm-HBC0000GECT89"
+  }
+];
