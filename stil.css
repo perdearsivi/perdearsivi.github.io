@@ -25,6 +25,7 @@ section{padding:0 0 34px;position:relative;z-index:2}
 section h2{font-size:27px;padding:0 var(--kenar)}
 .serit{display:flex;gap:14px;overflow-x:auto;padding:14px var(--kenar) 16px;scroll-padding:var(--kenar);scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#4a3d35 transparent}
 .serit .kart{flex:0 0 clamp(230px,20.2vw,340px);scroll-snap-align:start}
+.yakinda{padding:10px var(--kenar) 0;color:var(--soluk)}
 .kart{display:block;width:100%;align-self:start}
 .resim{display:block;position:relative;border-radius:5px;overflow:hidden;aspect-ratio:290/164;transition:transform .2s}
 .kart.belge .resim{aspect-ratio:290/190}

@@ -48,19 +48,20 @@ function ac(tur, id) {
 detay.addEventListener("click", e => { if (e.target === detay) detay.close(); });
 detay.addEventListener("close", () => detay.replaceChildren());
 
+const YAKINDA = "İlk video yakında burada.";
 function anaSayfa() {
   const o = ONE_CIKAN;
-  const bolum = (ad, kartlar) => el("section", {}, el("h2", {}, ad), el("div", { class: "serit" }, ...kartlar));
+  const bolum = (ad, kartlar) => el("section", {}, el("h2", {}, ad), kartlar.length ? el("div", { class: "serit" }, ...kartlar) : el("p", { class: "yakinda" }, YAKINDA));
   const izle = el("button", { class: "dugme ana", onclick: () => ac("video", o.video) }, "İzle");
   izle.insertAdjacentHTML("afterbegin", '<svg width="18" height="20" aria-hidden="true"><path d="M0 0L18 10L0 20Z" fill="currentColor"/></svg>');
   sayfa.replaceChildren(
     el("div", { class: "tanitim" }, el("img", { src: "gorseller/kapak.svg", alt: "" }),
       el("div", {}, el("h1", {}, o.baslik), el("p", {}, o.metin),
-        el("div", { class: "dugmeler" }, izle, el("a", { class: "dugme", href: "#belgeler-" + adres(o.donem) }, "Belgeleri gör")))),
+        el("div", { class: "dugmeler" }, o.video && izle, el("a", { class: o.video ? "dugme" : "dugme ana", href: o.donem ? "#belgeler-" + adres(o.donem) : "#belgeler" }, "Belgeleri gör")))),
     bolum("Videolar", VIDEOLAR.map(videoKart)), bolum("Belgeler", BELGELER.map(belgeKart)));
 }
 function videolar() {
-  sayfa.replaceChildren(el("div", { class: "liste" }, el("h1", {}, "Videolar"), el("div", { class: "izgara" }, ...VIDEOLAR.map(videoKart))));
+  sayfa.replaceChildren(el("div", { class: "liste" }, el("h1", {}, "Videolar"), VIDEOLAR.length ? el("div", { class: "izgara" }, ...VIDEOLAR.map(videoKart)) : el("p", { class: "bos" }, YAKINDA)));
 }
 function belgeler(secili) {
   const donemler = ["Tümü", ...new Set(BELGELER.map(b => b.donem))];

@@ -30,7 +30,7 @@ function sayfa({ yol, baslik, ozet, resim, govde, veri }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Gelasio:wght@700&display=swap">
-<link rel="stylesheet" href="${ust}stil.css?v=4">
+<link rel="stylesheet" href="${ust}stil.css?v=5">
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...veri, url: adres }).replace(/</g, "\\u003c")}</script>
 </head>
 <body>
