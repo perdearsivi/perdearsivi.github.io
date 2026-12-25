@@ -12,7 +12,7 @@ const kucult = s => s.toLocaleLowerCase("tr");
 const uyar = (o, q) => kucult([o.baslik, o.aciklama, o.donem, o.tarih, o.kod, o.metin].filter(Boolean).join(" ")).includes(kucult(q.trim()));
 
 const videoKart = v => el("button", { class: "kart", onclick: () => ac("video", v.id) },
-  el("span", { class: "resim" }, el("img", { src: v.kapak, alt: "", loading: "lazy" }), v.ornek && el("span", { class: "ornek" }, "Örnek"), el("span", { class: "sure" }, v.sure)),
+  el("span", { class: "resim" }, el("img", { src: v.kapak, alt: "", loading: "lazy" }), v.ornek && el("span", { class: "ornek" }, "Örnek"), v.sure && el("span", { class: "sure" }, v.sure)),
   el("span", { class: "isim" }, v.baslik));
 const belgeKart = b => el("button", { class: "kart belge", onclick: () => ac("belge", b.id) },
   el("span", { class: "resim" }, el("img", { src: b.kucuk || b.gorsel, alt: "", loading: "lazy" })),

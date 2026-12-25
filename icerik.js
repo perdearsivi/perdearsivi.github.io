@@ -1,19 +1,25 @@
-/* Sitenin bütün içeriği bu dosyada. Yeni video ya da belge eklemek için bir satırı kopyalayıp değiştir.
-   youtube: videonun kimliği (youtu.be/ABC123 linkinde ABC123). Boşsa "yakında" yazar.
-   Video örneği:
-   { id: "perde-aciliyor", baslik: "...", sure: "2:40", kapak: "gorseller/....jpg", youtube: "ABC123", aciklama: "...", belgeler: ["ogretici-filmler-kanunu"] },
-   ONE_CIKAN.video: ana sayfadaki "İzle" düğmesinin açacağı videonun id'si; boşsa düğme görünmez.
-   Değişiklikten sonra: node uret.js */
-const VIDEOLAR = [
-];
-
+/* Bu dosya icerik.json'dan üretilir, elle değiştirme. */
+const VIDEOLAR = [];
 const BELGELER = [
-  { id: "ogretici-filmler-kanunu", baslik: "Öğretici ve Teknik Filmler Hakkında Kanun", donem: "Cumhuriyet", tarih: "10 Şubat 1937", kaynak: "Devlet Arşivleri, Cumhuriyet Arşivi", kod: "", gorsel: "gorseller/ogretici-filmler-kanunu-1937.jpg", kucuk: "gorseller/ogretici-filmler-kanunu-1937-kucuk.jpg", metin: "", aciklama: "3122 sayılı bu kanun, sinemalara asıl filmin yanında öğretici ya da teknik bir film gösterme zorunluluğu getirir ve bu tür filmlerin ülkeye vergisiz girmesini sağlar." },
+  {
+    "id": "ogretici-filmler-kanunu",
+    "baslik": "Öğretici ve Teknik Filmler Hakkında Kanun",
+    "donem": "Cumhuriyet",
+    "tarih": "10 Şubat 1937",
+    "kaynak": "Devlet Arşivleri, Cumhuriyet Arşivi",
+    "kod": "",
+    "gorsel": "gorseller/ogretici-filmler-kanunu-1937.jpg",
+    "kucuk": "gorseller/ogretici-filmler-kanunu-1937-kucuk.jpg",
+    "metin": "",
+    "aciklama": "3122 sayılı bu kanun, sinemalara asıl filmin yanında öğretici ya da teknik bir film gösterme zorunluluğu getirir ve bu tür filmlerin ülkeye vergisiz girmesini sağlar."
+  }
 ];
-
-const ONE_CIKAN = { baslik: "Belgelerle Sinema Tarihi", metin: "Türkiye’de sinemanın geçmişi, arşiv belgelerinin izinde.", video: "", donem: "" };
-
-/* Hakkımda sayfası: her satır bir paragraf. */
+const ONE_CIKAN = {
+  "baslik": "Belgelerle Sinema Tarihi",
+  "metin": "Türkiye’de sinemanın geçmişi, arşiv belgelerinin izinde.",
+  "video": "",
+  "donem": ""
+};
 const HAKKIMDA = [
   "Yalçın Şahin, Kastamonu Üniversitesi’nde Eylül 2024’ten bu yana Radyo, Televizyon ve Sinema lisans öğrenimi görmektedir. Lise eğitimini Denizyıldızları Mesleki ve Teknik Anadolu Lisesi Radyo Televizyon Alanı’nda almıştır. Video prodüksiyonu, kurgu ve içerik üretimi alanlarında kurum içi ve saha deneyimine sahiptir.",
   "Batı Yakası Medya’da kameraman ve rejisör asistanı, Seka Medya’da ise bölgesel amatör maçlarda kameraman olarak görev almıştır. Kastamonu Üniversitesi’nde kampüsteki Ramazan programlarında kameramanlık yapmış, üniversitenin Basın Müşavirliği’nde fotoğrafçı ve içerik üreticisi olarak çalışmıştır. Hâlen İŞKUR kapsamında İletişim Fakültesi Gazete Kampüs’te fotoğraf ve tasarım alanında yarı zamanlı çalışmaktadır.",
