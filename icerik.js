@@ -3,7 +3,7 @@ const VIDEOLAR = [
   {
     "id": "nefes",
     "baslik": "NEFES",
-    "sure": "1.36",
+    "sure": "1:35",
     "kapak": "https://i.ytimg.com/vi/Qo89Zj_LabM/hqdefault.jpg",
     "youtube": "Qo89Zj_LabM",
     "aciklama": "Yönetmenliğini Yaptığım Kısa Film",
