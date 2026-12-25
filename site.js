@@ -11,9 +11,11 @@ const adres = s => s.toLocaleLowerCase("tr").replace(/[ışğüöç]/g, h => "is
 const kucult = s => s.toLocaleLowerCase("tr");
 const uyar = (o, q) => kucult([o.baslik, o.aciklama, o.donem, o.tarih, o.kod, o.metin].filter(Boolean).join(" ")).includes(kucult(q.trim()));
 
+const filmMi = v => v.tur === "film";
+const yzNotu = v => v.yapayZeka === true ? "Yapay zekâ desteğiyle hazırlandı" : v.yapayZeka === false ? "Yapay zekâ kullanılmadı" : "";
 const videoKart = v => el("button", { class: "kart", onclick: () => ac("video", v.id) },
   el("span", { class: "resim" }, el("img", { src: v.kapak, alt: "", loading: "lazy" }), v.ornek && el("span", { class: "ornek" }, "Örnek"), v.sure && el("span", { class: "sure" }, v.sure)),
-  el("span", { class: "isim" }, v.baslik));
+  el("span", { class: "isim" }, v.baslik), yzNotu(v) && el("span", { class: "alt" }, yzNotu(v)));
 const belgeKart = b => el("button", { class: "kart belge", onclick: () => ac("belge", b.id) },
   el("span", { class: "resim" }, el("img", { src: b.kucuk || b.gorsel, alt: "", loading: "lazy" })),
   el("span", { class: "isim" }, b.baslik), el("span", { class: "alt" }, b.donem));
@@ -29,8 +31,8 @@ function ac(tur, id) {
     ust = el("div", { class: "sahne" }, ...(v.youtube
       ? [el("iframe", { src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.youtube), title: v.baslik, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: "", referrerpolicy: "strict-origin-when-cross-origin" })]
       : [el("img", { src: v.kapak, alt: "" }), el("p", {}, "Video yakında")]));
-    bilgi.append(el("h2", { id: "detay-baslik" }, baslik), el("p", {}, v.aciklama),
-      ...serit("Bu videodaki belgeler", BELGELER.filter(b => (v.belgeler || []).includes(b.id)).map(belgeKart)));
+    bilgi.append(...[el("h2", { id: "detay-baslik" }, baslik), v.aciklama && el("p", {}, v.aciklama), yzNotu(v) && el("p", { class: "yz" }, yzNotu(v)),
+      ...serit("Bu videodaki belgeler", BELGELER.filter(b => (v.belgeler || []).includes(b.id)).map(belgeKart))].filter(Boolean));
   } else {
     const b = BELGELER.find(x => x.id === id); if (!b) return;
     baslik = b.baslik;
@@ -48,7 +50,7 @@ function ac(tur, id) {
 detay.addEventListener("click", e => { if (e.target === detay) detay.close(); });
 detay.addEventListener("close", () => detay.replaceChildren());
 
-const YAKINDA = "İlk video yakında burada.";
+const YAKINDA = "İlk arşiv videosu yakında burada.";
 function anaSayfa() {
   const o = ONE_CIKAN;
   const bolum = (ad, kartlar) => el("section", {}, el("h2", {}, ad), kartlar.length ? el("div", { class: "serit" }, ...kartlar) : el("p", { class: "yakinda" }, YAKINDA));
@@ -58,10 +60,14 @@ function anaSayfa() {
     el("div", { class: "tanitim" }, el("img", { src: "gorseller/kapak.svg", alt: "" }),
       el("div", {}, el("h1", {}, o.baslik), el("p", {}, o.metin),
         el("div", { class: "dugmeler" }, o.video && izle, el("a", { class: o.video ? "dugme" : "dugme ana", href: o.donem ? "#belgeler-" + adres(o.donem) : "#belgeler" }, "Belgeleri gör")))),
-    bolum("Videolar", VIDEOLAR.map(videoKart)), bolum("Belgeler", BELGELER.map(belgeKart)));
+    bolum("Arşiv videoları", VIDEOLAR.filter(v => !filmMi(v)).map(videoKart)), ...(VIDEOLAR.some(filmMi) ? [bolum("Filmlerim", VIDEOLAR.filter(filmMi).map(videoKart))] : []), bolum("Belgeler", BELGELER.map(belgeKart)));
 }
 function videolar() {
-  sayfa.replaceChildren(el("div", { class: "liste" }, el("h1", {}, "Videolar"), VIDEOLAR.length ? el("div", { class: "izgara" }, ...VIDEOLAR.map(videoKart)) : el("p", { class: "bos" }, YAKINDA)));
+  const arsiv = VIDEOLAR.filter(v => !filmMi(v)), film = VIDEOLAR.filter(filmMi);
+  const grup = (ad, not, kartlar) => [el("h2", { class: "grup" }, ad), el("p", { class: "gruptan" }, not), kartlar.length ? el("div", { class: "izgara" }, ...kartlar.map(videoKart)) : el("p", { class: "bos" }, YAKINDA)];
+  sayfa.replaceChildren(el("div", { class: "liste" }, el("h1", {}, "Videolar"),
+    ...grup("Arşiv videoları", "Arşiv belgelerinden hazırlanan kısa anlatımlar.", arsiv),
+    ...(film.length ? grup("Filmlerim", "Yalçın Şahin’in yönettiği filmler.", film) : [])));
 }
 function belgeler(secili) {
   const donemler = ["Tümü", ...new Set(BELGELER.map(b => b.donem))];

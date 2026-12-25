@@ -7,7 +7,9 @@ const VIDEOLAR = [
     "kapak": "https://i.ytimg.com/vi/Qo89Zj_LabM/hqdefault.jpg",
     "youtube": "Qo89Zj_LabM",
     "aciklama": "Yönetmenliğini Yaptığım Kısa Film",
-    "belgeler": []
+    "belgeler": [],
+    "tur": "film",
+    "yapayZeka": false
   }
 ];
 const BELGELER = [
