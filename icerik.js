@@ -39,7 +39,7 @@ const BELGELER = [
   {
     "id": "ogretici-filmler-kanunu",
     "baslik": "Öğretici ve Teknik Filmler Hakkında Kanun",
-    "donem": "Kore Savaşı",
+    "donem": "Cumhuriyet",
     "tarih": "10 Şubat 1937",
     "kaynak": "Devlet Arşivleri, Cumhuriyet Arşivi",
     "kod": "",
