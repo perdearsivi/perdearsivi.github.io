@@ -38,7 +38,7 @@ function ac(tur, id) {
     const satir = (a, d) => [el("dt", {}, a), el("dd", {}, d || (b.ornek ? "Eklenecek" : "Belirtilmemiş"))];
     bilgi.append(el("h2", { id: "detay-baslik" }, baslik),
       el("dl", {}, ...satir("Dönem", b.donem), ...satir("Tarih", b.tarih), ...(b.kaynak ? satir("Kaynak", b.kaynak) : []), ...satir("Arşiv kodu", b.kod)),
-      el("p", {}, b.aciklama), ...(b.metin ? [el("h3", {}, "Günümüz Türkçesi"), el("p", {}, b.metin)] : []),
+      el("p", {}, b.aciklama), !b.ornek && el("p", {}, el("a", { class: "baglanti", href: "belge/" + b.id + "/" }, "Belgenin kendi sayfası")), ...(b.metin ? [el("h3", {}, "Günümüz Türkçesi"), el("p", {}, b.metin)] : []),
       ...serit("Bu belgenin geçtiği videolar", VIDEOLAR.filter(v => (v.belgeler || []).includes(b.id)).map(videoKart)));
   }
   detay.replaceChildren(kapat, ust, bilgi);
