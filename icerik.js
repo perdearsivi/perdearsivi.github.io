@@ -1,5 +1,15 @@
 /* Bu dosya icerik.json'dan üretilir, elle değiştirme. */
-const VIDEOLAR = [];
+const VIDEOLAR = [
+  {
+    "id": "nefes",
+    "baslik": "NEFES",
+    "sure": "1.36",
+    "kapak": "https://i.ytimg.com/vi/Qo89Zj_LabM/hqdefault.jpg",
+    "youtube": "Qo89Zj_LabM",
+    "aciklama": "Yönetmenliğini Yaptığım Kısa Film",
+    "belgeler": []
+  }
+];
 const BELGELER = [
   {
     "id": "ogretici-filmler-kanunu",
@@ -17,7 +27,7 @@ const BELGELER = [
 const ONE_CIKAN = {
   "baslik": "Belgelerle Sinema Tarihi",
   "metin": "Türkiye’de sinemanın geçmişi, arşiv belgelerinin izinde.",
-  "video": "",
+  "video": "nefes",
   "donem": ""
 };
 const HAKKIMDA = [
