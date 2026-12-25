@@ -1,6 +1,15 @@
 /* Bu dosya icerik.json'dan üretilir, elle değiştirme. */
 const VIDEOLAR = [
   {
+    "id": "antik-dunya-belgeseli",
+    "baslik": "ANTİK DÜNYA BELGESELİ",
+    "sure": "13:25",
+    "kapak": "https://i.ytimg.com/vi/RcvKNxBjWTY/hqdefault.jpg",
+    "youtube": "RcvKNxBjWTY",
+    "aciklama": "",
+    "belgeler": []
+  },
+  {
     "id": "nefes",
     "baslik": "NEFES",
     "sure": "1:35",
