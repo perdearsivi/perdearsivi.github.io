@@ -34,6 +34,7 @@ section h2{font-size:27px;padding:0 var(--kenar)}
 .sure{right:8px;bottom:8px;background:#0d0a0add}.ornek{left:8px;top:8px;background:var(--kirmizi);color:#fff}
 .isim{display:block;font-weight:500;font-size:19px;margin-top:10px;line-height:1.3}.alt{display:block;color:var(--soluk);font-size:16px}
 .liste{padding:120px var(--kenar) 60px}.liste h1{font-size:clamp(36px,4.4vw,60px);line-height:1.1}
+.metin p{max-width:68ch;margin-top:20px;font-size:19px;line-height:1.65}
 .arac{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
 .arac button{min-height:44px;padding:0 18px;border-radius:5px;background:#f3eadb1f}.arac button[aria-pressed=true]{background:var(--yazi);color:var(--zemin);font-weight:600}
 input{font:inherit;color:inherit;background:#f3eadb1a;border:1px solid #6d5d50;border-radius:5px;min-height:46px;padding:0 16px;width:min(100%,380px)}input::placeholder{color:var(--soluk)}
@@ -48,12 +49,11 @@ dialog::backdrop{background:#000c}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 18px;margin-top:14px}dt{color:var(--soluk)}dd{margin:0}
 .kapat{position:sticky;top:10px;float:right;z-index:5;margin:10px 10px -58px 0;width:48px;height:48px;border-radius:50%;background:#0d0a0ae6;display:grid;place-items:center;font-size:28px;line-height:1}
 @media(max-width:760px){
- header{gap:16px;padding-block:14px}nav a{font-size:17px}
- .tanitim{display:block;padding:min(66vw,400px) var(--kenar) 40px;min-height:0}
- .tanitim>img{height:min(82vw,500px);object-position:68% 50%}
- .tanitim:after{height:min(82vw,500px);background:linear-gradient(0deg,var(--zemin) 4%,transparent 45%),linear-gradient(#0d0a0ae6,transparent 34%)}
+ header{flex-wrap:wrap;gap:0 16px;padding-block:10px}nav{order:3;width:100%;gap:24px}nav a{font-size:17px}
+ .tanitim{display:block;padding:calc(min(66vw,400px) + 64px) var(--kenar) 40px;min-height:0}
+ .tanitim>img{top:88px;height:min(82vw,500px);object-position:68% 50%}
+ .tanitim:after{top:88px;bottom:auto;height:calc(min(82vw,500px) + 1px);background:linear-gradient(0deg,var(--zemin) 4%,transparent 45%),linear-gradient(var(--zemin),transparent 14%)}
  .tanitim>div{width:auto;padding-top:20px}.tanitim p{margin:14px 0 22px}
  .serit .kart{flex-basis:68vw}
 }
-@media(max-width:380px){header{gap:12px}.ad{font-size:18px}nav{gap:11px}nav a{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

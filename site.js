@@ -89,11 +89,14 @@ function ara() {
   sayfa.replaceChildren(el("div", { class: "liste" }, el("h1", { style: "margin-bottom:22px" }, "Ara"), giris, izgara, bos));
   giris.focus();
 }
+function hakkimda() {
+  sayfa.replaceChildren(el("div", { class: "liste metin" }, el("h1", {}, "Hakkımda"), ...HAKKIMDA.map(p => el("p", {}, p))));
+}
 function yonlendir() {
   if (detay.open) detay.close();
   const [, yol = "", secim = ""] = location.hash.match(/^#([a-z]+)-?(.*)$/) || [];
   document.querySelectorAll("nav a").forEach(a => a.hash === "#" + yol ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  ({ videolar, belgeler: () => belgeler(secim), ara }[yol] || anaSayfa)();
+  ({ videolar, belgeler: () => belgeler(secim), hakkimda, ara }[yol] || anaSayfa)();
   scrollTo(0, 0);
 }
 addEventListener("hashchange", yonlendir);
