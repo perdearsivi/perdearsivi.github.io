@@ -11,10 +11,11 @@ const adres = s => s.toLocaleLowerCase("tr").replace(/[ışğüöç]/g, h => "is
 const kucult = s => s.toLocaleLowerCase("tr");
 const uyar = (o, q) => kucult([o.baslik, o.aciklama, o.donem, o.tarih, o.kod, o.metin].filter(Boolean).join(" ")).includes(kucult(q.trim()));
 
+const VIDEO_KAPAK = "gorseller/video-kapak.jpg"; // bütün videoların ortak kapağı
 const filmMi = v => v.tur === "film";
 const yzNotu = v => v.yapayZeka === true ? "Yapay zekâ desteğiyle hazırlandı" : v.yapayZeka === false ? "Yapay zekâ kullanılmadı" : "";
 const videoKart = v => el("button", { class: "kart", onclick: () => ac("video", v.id) },
-  el("span", { class: "resim" }, el("img", { src: v.kapak, alt: "", loading: "lazy" }), v.ornek && el("span", { class: "ornek" }, "Örnek"), v.sure && el("span", { class: "sure" }, v.sure)),
+  el("span", { class: "resim" }, el("img", { src: VIDEO_KAPAK, alt: "", loading: "lazy" }), v.ornek && el("span", { class: "ornek" }, "Örnek"), v.sure && el("span", { class: "sure" }, v.sure)),
   el("span", { class: "isim" }, v.baslik), yzNotu(v) && el("span", { class: "alt" }, yzNotu(v)));
 const belgeKart = b => el("button", { class: "kart belge", onclick: () => ac("belge", b.id) },
   el("span", { class: "resim" }, el("img", { src: b.kucuk || b.gorsel, alt: "", loading: "lazy" })),
@@ -30,7 +31,7 @@ function ac(tur, id) {
     baslik = v.baslik;
     ust = el("div", { class: "sahne" }, ...(v.youtube
       ? [el("iframe", { src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.youtube), title: v.baslik, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: "", referrerpolicy: "strict-origin-when-cross-origin" })]
-      : [el("img", { src: v.kapak, alt: "" }), el("p", {}, "Video yakında")]));
+      : [el("img", { src: VIDEO_KAPAK, alt: "" }), el("p", {}, "Video yakında")]));
     bilgi.append(...[el("h2", { id: "detay-baslik" }, baslik), v.aciklama && el("p", {}, v.aciklama), yzNotu(v) && el("p", { class: "yz" }, yzNotu(v)),
       ...serit("Bu videodaki belgeler", BELGELER.filter(b => (v.belgeler || []).includes(b.id)).map(belgeKart))].filter(Boolean));
   } else {
