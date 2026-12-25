@@ -45,7 +45,7 @@ const BELGELER = [
     "gorsel": "gorseller/ogretici-filmler-kanunu-1937.jpg",
     "kucuk": "gorseller/ogretici-filmler-kanunu-1937-kucuk.jpg",
     "metin": "",
-    "aciklama": "3122 sayılı bu kanun, sinemalara asıl filmin yanında öğretici ya da teknik bir film gösterme zorunluluğu getirir ve bu tür filmlerin ülkeye vergisiz girmesini sağlar."
+    "aciklama": "Arşiv Belgeleri"
   }
 ];
 const ONE_CIKAN = {
