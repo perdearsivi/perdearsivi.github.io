@@ -1,0 +1,26 @@
+:root{--z:#0d0a0a;--k:#1c1514;--y:#f3eadb;--s:#b5a58f;--r:#b3322b}
+*{box-sizing:border-box;margin:0;min-width:0}[hidden]{display:none!important}
+html{color-scheme:dark}body{background:var(--z);color:var(--y);font:17px/1.5 system-ui,Roboto,sans-serif;padding-bottom:92px;overflow-wrap:anywhere}
+header{display:flex;align-items:baseline;gap:10px;padding:16px 18px 4px}header strong{font:700 22px Georgia,"Noto Serif",serif}header span{color:var(--s)}
+main{padding:10px 18px 24px;max-width:680px;margin:auto}
+h1{font:700 30px/1.15 Georgia,"Noto Serif",serif;margin:8px 0 14px}h2{font-size:18px;margin:28px 0 4px}
+p.not{color:var(--s);font-size:15px;margin:6px 0}
+button{font:inherit;color:inherit;border:0;border-radius:6px;background:#372c29;min-height:48px;padding:0 18px;font-weight:600}
+button.ana{background:var(--r);color:#fff}button.sil{background:none;color:#ff9a90;border:1px solid #8c3a34}
+:focus-visible{outline:3px solid #e8b45c;outline-offset:2px}
+.genis{width:100%;margin-top:18px}
+label{display:block;margin-top:16px;font-weight:500}
+input,textarea,select{font:inherit;color:inherit;width:100%;margin-top:6px;background:var(--k);border:1px solid #6d5d50;border-radius:6px;padding:11px 13px;min-height:48px}
+textarea{min-height:120px;line-height:1.5;resize:vertical}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;margin:0;flex:none;accent-color:#c23a32}
+.isaret{display:flex;gap:12px;align-items:center;min-height:48px;margin-top:4px;font-weight:400}
+.kart{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--k);padding:10px;margin-top:10px;font-weight:500;min-height:84px}
+.kart img{width:92px;height:64px;object-fit:cover;border-radius:4px;background:#000;flex:none}.kart small{display:block;color:var(--s);font-weight:400;font-size:15px}
+.onizle{display:block;width:100%;max-height:340px;object-fit:contain;background:#000;border-radius:6px;margin-top:12px}
+nav{position:fixed;inset:auto 0 0;display:flex;background:#191312;border-top:1px solid #3d302b;padding:6px}
+nav button{flex:1;background:none;padding:0 2px;font-size:15px;min-height:54px;color:var(--s)}nav button[aria-current]{color:var(--y);box-shadow:inset 0 -3px #c23a32;border-radius:0}
+#bildirim{position:fixed;left:14px;right:14px;bottom:84px;z-index:9;background:#f3eadb;color:#1c1514;border-radius:6px;padding:13px 16px;font-weight:500;display:none}#bildirim.ac{display:block}#bildirim.hata{background:#ffd5d0}
+#mesgul{position:fixed;inset:0;background:#000c;display:grid;place-items:center;z-index:8;text-align:center;padding:30px}
+dialog{margin:auto;border:0;border-radius:8px;background:#211917;color:var(--y);padding:22px;width:min(420px,88vw)}dialog::backdrop{background:#000b}dialog div{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+ol{padding-left:22px}ol li{margin-top:8px}
+a{color:#ffb3a8}
