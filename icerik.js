@@ -8,7 +8,8 @@ const VIDEOLAR = [
     "youtube": "RcvKNxBjWTY",
     "aciklama": "Yalçın Şahin’in yönettiği belgesel.",
     "belgeler": [],
-    "tur": "film"
+    "tur": "film",
+    "yapayZeka": false
   },
   {
     "id": "nefes",
