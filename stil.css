@@ -85,3 +85,4 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 18px;margin-top:14
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(min-width:761px) and (max-width:1250px){.tanitim>img{object-position:28% 50%}.tanitim:after{background:linear-gradient(90deg,var(--zemin) 25%,#0d0a0acc 38%,transparent 52%),linear-gradient(0deg,var(--zemin),transparent 24%),linear-gradient(#0d0a0acc,transparent 18%)}}
 .yazilar{list-style:none;padding:0;margin-top:18px;max-width:760px}.yazilar a{display:block;padding:16px 0;border-bottom:1px solid #f3eadb1f}.yazilar .isim{margin:0 0 3px}.yazilar a:hover .isim{text-decoration:underline;text-underline-offset:4px}.metin h2{margin-top:44px}
+.liste .arsiv{margin-top:38px;padding:0}.liste .arsiv h2{margin:0 0 16px;padding:0}

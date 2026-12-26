@@ -9,7 +9,7 @@ function el(etiket, ozellik = {}, ...icindekiler) {
 }
 const adres = s => s.toLocaleLowerCase("tr").replace(/[ışğüöç]/g, h => "isguoc"["ışğüöç".indexOf(h)]).replace(/[^a-z0-9]+/g, "-");
 const kucult = s => s.toLocaleLowerCase("tr");
-const uyar = (o, q) => kucult([o.baslik, o.aciklama, o.donem, o.tarih, o.kod, o.metin].filter(Boolean).join(" ")).includes(kucult(q.trim()));
+const uyar = (o, q) => kucult([o.baslik, o.aciklama, o.kaynak, o.donem, o.tarih, o.kod, o.metin].filter(Boolean).join(" ")).includes(kucult(q.trim()));
 
 const VIDEO_KAPAK = "gorseller/video-kapak.jpg"; // bütün videoların ortak kapağı
 const filmMi = v => v.tur === "film";
@@ -19,7 +19,7 @@ const videoKart = v => el("button", { class: "kart", onclick: () => ac("video", 
   el("span", { class: "isim" }, v.baslik), yzNotu(v) && el("span", { class: "alt" }, yzNotu(v)));
 const belgeKart = b => el("button", { class: "kart belge", onclick: () => ac("belge", b.id) },
   el("span", { class: "resim" }, el("img", { src: b.kucuk || b.gorsel, alt: "", loading: "lazy" })),
-  el("span", { class: "isim" }, b.baslik), el("span", { class: "alt" }, b.donem));
+  el("span", { class: "isim" }, b.baslik), el("span", { class: "alt" }, b.tarih || b.donem));
 
 const kitapKart = b => el("a", { class: "kart kitapkart", href: "kitap/" + b.id + "/" },
   el("span", { class: "resim" }, el("img", { src: b.kapak, alt: "", loading: "lazy" })),
@@ -82,19 +82,23 @@ function kitaplar() {
   sayfa.replaceChildren(el("div", { class: "liste" }, el("h1", {}, "Kitaplar"), el("p", { class: "gruptan" }, "Yalçın Şahin’in kitapları."),
     kitapListesi.length ? el("div", { class: "izgara kitaplar" }, ...kitapListesi.map(kitapKart)) : el("p", { class: "bos" }, "Henüz kitap eklenmedi.")));
 }
+// Arşivin adı, kaynağın son parçasıdır: "Devlet Arşivleri, Cumhuriyet Arşivi" -> "Cumhuriyet Arşivi"
+const arsiv = b => (b.kaynak || "").split(",").pop().trim() || "Diğer";
+const ARSIV_SIRASI = ["Cumhuriyet Arşivi", "Türk Diplomatik Arşivi", "Askerî Tarih Arşivi", "Osmanlı Arşivi"];
 function belgeler(secili) {
-  const donemler = ["Tümü", ...new Set(BELGELER.map(b => b.donem))];
-  let donem = donemler.find(d => adres(d) === secili) || "Tümü";
-  const izgara = el("div", { class: "izgara" }), bos = el("p", { class: "bos", role: "status" });
+  const sira = a => (ARSIV_SIRASI.indexOf(a) + 1) || 99;
+  const arsivler = [...new Set(BELGELER.map(arsiv))].sort((a, b) => sira(a) - sira(b));
+  let acik = arsivler.find(a => adres(a) === secili) || "Tümü";
+  const gruplar = el("div", {}), bos = el("p", { class: "bos", role: "status" });
   const giris = el("input", { type: "search", placeholder: "Belgelerde ara", "aria-label": "Belgelerde ara", oninput: ciz });
-  const dugmeler = donemler.map(d => el("button", { onclick: () => { donem = d; ciz(); } }, d));
+  const dugmeler = ["Tümü", ...arsivler].map(a => el("button", { onclick: () => { acik = a; ciz(); } }, a));
   function ciz() {
-    dugmeler.forEach(b => b.setAttribute("aria-pressed", b.textContent === donem));
-    const sonuc = BELGELER.filter(b => (donem === "Tümü" || b.donem === donem) && uyar(b, giris.value));
-    izgara.replaceChildren(...sonuc.map(belgeKart));
-    bos.textContent = sonuc.length ? "" : "Aramana uyan belge yok. Başka bir kelime ya da dönem dene.";
+    dugmeler.forEach(b => b.setAttribute("aria-pressed", b.textContent === acik));
+    const g = arsivler.filter(a => acik === "Tümü" || a === acik).map(a => [a, BELGELER.filter(b => arsiv(b) === a && uyar(b, giris.value))]).filter(x => x[1].length);
+    gruplar.replaceChildren(...g.map(([a, l]) => el("section", { class: "arsiv" }, el("h2", {}, a), el("div", { class: "izgara" }, ...l.map(belgeKart)))));
+    bos.textContent = g.length ? "" : "Aramana uyan belge yok. Başka bir kelime ya da arşiv dene.";
   }
-  sayfa.replaceChildren(el("div", { class: "liste" }, el("h1", {}, "Belgeler"), el("div", { class: "arac" }, ...dugmeler), giris, izgara, bos));
+  sayfa.replaceChildren(el("div", { class: "liste" }, el("h1", {}, "Belgeler"), el("div", { class: "arac" }, ...dugmeler), giris, gruplar, bos));
   ciz();
 }
 function ara() {
