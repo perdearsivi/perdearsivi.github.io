@@ -11,11 +11,13 @@ const adres = s => s.toLocaleLowerCase("tr").replace(/[ışğüöç]/g, h => "is
 const kucult = s => s.toLocaleLowerCase("tr");
 const uyar = (o, q) => kucult([o.baslik, o.aciklama, o.kaynak, o.donem, o.tarih, o.kod, o.metin].filter(Boolean).join(" ")).includes(kucult(q.trim()));
 
-const VIDEO_KAPAK = "gorseller/video-kapak.jpg"; // bütün videoların ortak kapağı
+const VIDEO_KAPAK = "gorseller/video-kapak.jpg"; // kendi afişi olmayan videoların ortak kapağı
+const AFIS = { "antik-dunya-belgeseli": "gorseller/antik-dunya-afis.jpg" };
+const videoKapak = v => AFIS[v.id] || VIDEO_KAPAK;
 const filmMi = v => v.tur === "film";
 const yzNotu = v => v.yapayZeka === true ? "Yapay zekâ desteğiyle hazırlandı" : v.yapayZeka === false ? "Yapay zekâ kullanılmadı" : "";
 const videoKart = v => el("button", { class: "kart", onclick: () => ac("video", v.id) },
-  el("span", { class: "resim" }, el("img", { src: VIDEO_KAPAK, alt: "", loading: "lazy" }), v.ornek && el("span", { class: "ornek" }, "Örnek"), v.sure && el("span", { class: "sure" }, v.sure)),
+  el("span", { class: "resim" }, el("img", { src: videoKapak(v), alt: "", loading: "lazy" }), v.ornek && el("span", { class: "ornek" }, "Örnek"), v.sure && el("span", { class: "sure" }, v.sure)),
   el("span", { class: "isim" }, v.baslik), yzNotu(v) && el("span", { class: "alt" }, yzNotu(v)));
 const belgeKart = b => el("button", { class: "kart belge", onclick: () => ac("belge", b.id) },
   el("span", { class: "resim" }, el("img", { src: b.kucuk || b.gorsel, alt: "", loading: "lazy" })),
@@ -33,7 +35,7 @@ function oynatici(v) {
   const dugme = el("button", { class: "oynat", "aria-label": v.baslik + " videosunu oynat", onclick: () => {
     const cerceve = el("iframe", { src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.youtube) + "?autoplay=1&playsinline=1&rel=0&iv_load_policy=3&hl=tr", title: v.baslik, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: "", referrerpolicy: "strict-origin-when-cross-origin" });
     dugme.replaceWith(cerceve); cerceve.focus({ preventScroll: true });
-  } }, el("img", { src: VIDEO_KAPAK, alt: "" }), el("span", { class: "ucgen" }), v.sure && el("span", { class: "sure" }, v.sure));
+  } }, el("img", { src: videoKapak(v), alt: "" }), el("span", { class: "ucgen" }), v.sure && el("span", { class: "sure" }, v.sure));
   dugme.querySelector(".ucgen").innerHTML = '<svg width="26" height="30" aria-hidden="true"><path d="M0 0L26 15L0 30Z" fill="currentColor"/></svg>';
   return dugme;
 }
@@ -48,7 +50,7 @@ function ac(tur, id) {
     baslik = v.baslik;
     ust = el("div", { class: "sahne" }, ...(v.youtube
       ? [oynatici(v)]
-      : [el("img", { src: VIDEO_KAPAK, alt: "" }), el("p", {}, "Video yakında")]));
+      : [el("img", { src: videoKapak(v), alt: "" }), el("p", {}, "Video yakında")]));
     bilgi.append(...[el("h2", { id: "detay-baslik" }, baslik), v.aciklama && el("p", {}, v.aciklama), yzNotu(v) && el("p", { class: "yz" }, yzNotu(v)),
       ...serit("Bu videodaki belgeler", BELGELER.filter(b => (v.belgeler || []).includes(b.id)).map(belgeKart))].filter(Boolean));
   } else {
