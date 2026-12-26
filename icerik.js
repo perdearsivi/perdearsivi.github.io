@@ -1,6 +1,17 @@
 /* Bu dosya icerik.json'dan üretilir, elle değiştirme. */
 const VIDEOLAR = [
   {
+    "id": "beyaz-sayfa",
+    "baslik": "BEYAZ SAYFA",
+    "tur": "film",
+    "yapayZeka": false,
+    "sure": "6:36",
+    "kapak": "https://i.ytimg.com/vi/bU4BBESc0cM/hqdefault.jpg",
+    "youtube": "bU4BBESc0cM",
+    "aciklama": "",
+    "belgeler": []
+  },
+  {
     "id": "antik-dunya-belgeseli",
     "baslik": "ANTİK DÜNYA BELGESELİ",
     "sure": "13:25",
