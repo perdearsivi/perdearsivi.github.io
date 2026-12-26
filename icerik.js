@@ -77,3 +77,97 @@ const KITAPLAR = [
     "satis": "https://www.hepsiburada.com/yalniz-yalcin-sahin-pm-HBC0000GECT89"
   }
 ];
+const YAZILAR = [
+  {
+    "baslik": "Belgelerle: Kore Savaşı’nı Filme Alma Çabası",
+    "kaynak": "Kastamonu Açıksöz",
+    "tarih": "Aralık 2026",
+    "adres": "https://www.aciksoz.com.tr/makale/29385917/yalcin-sahin/belgelerle-kore-savasini-filme-alma-cabasi"
+  },
+  {
+    "baslik": "1959 Yılında Belediye Film Deposunda Çıkan Yangın Üzerine Cemiyetten Başbakan Adnan Menderes’e Telgraf",
+    "kaynak": "Kastamonu Açıksöz",
+    "tarih": "Aralık 2026",
+    "adres": "https://www.aciksoz.com.tr/makale/29374511/yalcin-sahin/1959-yilinda-belediye-film-deposunda-cikan-yangin-uzerine-cemiyetten-basbakan-adnan-menderese-telgraf"
+  },
+  {
+    "baslik": "Yabancı Ülkelerde Türkiye’nin Tanıtımındaki Eksiklikler: Büyükelçinin 1947 Tarihli Yazısı",
+    "kaynak": "Kastamonu Açıksöz",
+    "tarih": "Aralık 2026",
+    "adres": "https://www.aciksoz.com.tr/makale/29346714/yalcin-sahin/yabanci-ulkelerde-turkiyenin-tanitimindaki-eksiklikler-buyukelcinin-1947-tarihli-yazisi"
+  },
+  {
+    "baslik": "Yanıcı Film Şeritlerinin Korunması İçin Başbakanlık Girişimi",
+    "kaynak": "Kastamonu Açıksöz",
+    "tarih": "Aralık 2026",
+    "adres": "https://www.aciksoz.com.tr/makale/29314995/yalcin-sahin/yanici-film-seritlerinin-korunmasi-icin-basbakanlik-girisimi"
+  },
+  {
+    "baslik": "1953 Yılında Yerli Film Yapanlar Cemiyetinin Türk Sineması Raporu (1)",
+    "kaynak": "Kastamonu Açıksöz",
+    "tarih": "Kasım 2026",
+    "adres": "https://www.aciksoz.com.tr/makale/29224987/yalcin-sahin/1953-yilinda-yerli-film-yapanlar-cemiyetinin-turk-sinemasi-raporu-1"
+  },
+  {
+    "baslik": "12 Eylül Sonrası Yönetmenin İzlenmesi",
+    "kaynak": "Kastamonu Açıksöz",
+    "tarih": "Kasım 2026",
+    "adres": "https://www.aciksoz.com.tr/makale/29207862/yalcin-sahin/12-eylul-sonrasi-yonetmenin-izlenmesi"
+  },
+  {
+    "baslik": "Türk Askerlerinin Sinemada Yabancı Kamuoyu Üzerindeki Etkisi",
+    "kaynak": "Kastamonu Açıksöz",
+    "tarih": "Kasım 2026",
+    "adres": "https://www.aciksoz.com.tr/makale/29174945/yalcin-sahin/turk-askerlerinin-sinemada-yabanci-kamuoyu-uzerindeki-etkisi"
+  },
+  {
+    "baslik": "Susuz Yaz Filmi",
+    "kaynak": "Kastamonu Açıksöz",
+    "tarih": "Kasım 2026",
+    "adres": "https://www.aciksoz.com.tr/makale/29150078/yalcin-sahin/susuz-yaz-filmi"
+  },
+  {
+    "baslik": "Kastamonu’da Sinema (1)",
+    "kaynak": "Kastamonu Açıksöz",
+    "tarih": "Ekim 2026",
+    "adres": "https://www.aciksoz.com.tr/makale/29076038/yalcin-sahin/kastamonuda-sinema-1"
+  },
+  {
+    "baslik": "Türkiye’de Sinema Evreleri (2)",
+    "kaynak": "Kastamonu Açıksöz",
+    "tarih": "Mart 2026",
+    "adres": "https://www.aciksoz.com.tr/makale/27558855/yalcin-sahin/turkiyede-sinema-evreleri-2"
+  },
+  {
+    "baslik": "Türkiye’de Sinema Evreleri 1920-1950 (1)",
+    "kaynak": "Kastamonu Açıksöz",
+    "tarih": "Şubat 2026",
+    "adres": "https://www.aciksoz.com.tr/makale/27534285/yalcin-sahin/turkiyede-sinema-evreleri-1920-1950-1"
+  },
+  {
+    "baslik": "Osmanlı’dan Cumhuriyete Sinemada Propaganda ve Sansür (1)",
+    "kaynak": "Kastamonu Açıksöz",
+    "tarih": "Ocak 2026",
+    "adres": "https://www.aciksoz.com.tr/makale/27249949/yalcin-sahin/osmanlidan-cumhuriyete-sinemada-propaganda-ve-sansur-1"
+  },
+  {
+    "baslik": "Birebir TV’deki bütün köşe yazılarım",
+    "kaynak": "Birebir TV",
+    "tarih": "",
+    "adres": "https://www.birebirtv.com.tr/kategori/yalcin-sahin"
+  }
+];
+const BASINDA = [
+  {
+    "baslik": "Yalçın Şahin Türk ve Dünya Sinemasını Değerlendirdi",
+    "kaynak": "Batı Yakası TV",
+    "tarih": "14 Ekim 2024",
+    "adres": "https://batiyakasitv.com/yalcin-sahin-turk-ve-dunya-sinemasini-degerlendirdi/"
+  },
+  {
+    "baslik": "Sinema Atölyesi’nde Önce Kitap Sonra Film",
+    "kaynak": "Gazete Kampüs",
+    "tarih": "",
+    "adres": "https://gazete.kastamonu.edu.tr/index.php/sinema-atolyesinde-once-kitap-sonra-film/"
+  }
+];

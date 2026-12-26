@@ -28,7 +28,7 @@ function sayfa({ yol, bolum, baslik, ozet, resim, govde, veri }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Gelasio:wght@700&display=swap">
-<link rel="stylesheet" href="${ust}stil.css?v=12">
+<link rel="stylesheet" href="${ust}stil.css?v=13">
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...veri, url: adres }).replace(/</g, "\\u003c")}</script>
 </head>
 <body>
@@ -46,11 +46,12 @@ ${govde(ust)}
   return adres;
 }
 
+const yaziListesi = (ad, liste) => (liste || []).length ? `\n<h2>${ad}</h2>\n<ul class="yazilar">` + liste.map(y => `<li><a href="${k(y.adres)}" target="_blank" rel="noopener"><span class="isim">${k(y.baslik)}</span><span class="alt">${k([y.kaynak, y.tarih].filter(Boolean).join(", "))}</span></a></li>`).join("") + "</ul>" : "";
 const adresler = [KOK];
 adresler.push(sayfa({
   yol: "hakkimda/", bolum: "hakkimda", baslik: "Yalçın Şahin", ozet: icerik.hakkimda[0] || "Yalçın Şahin", resim: "gorseller/paylasim.png",
   veri: { "@type": "ProfilePage", mainEntity: { "@type": "Person", name: "Yalçın Şahin" } },
-  govde: () => `<h1>Hakkımda</h1>\n` + icerik.hakkimda.map(p => `<p>${k(p)}</p>`).join("\n")
+  govde: () => `<h1>Hakkımda</h1>\n` + icerik.hakkimda.map(p => `<p>${k(p)}</p>`).join("\n") + yaziListesi("Yazılarım", icerik.yazilar) + yaziListesi("Basında", icerik.basinda)
 }));
 for (const b of icerik.belgeler.filter(b => !b.ornek)) adresler.push(sayfa({
   yol: `belge/${b.id}/`, bolum: "belgeler", baslik: b.baslik + (b.tarih ? ` (${b.tarih})` : ""), ozet: b.aciklama, resim: b.kucuk || b.gorsel,
@@ -81,6 +82,8 @@ const BELGELER = ${js(icerik.belgeler)};
 const ONE_CIKAN = ${js(icerik.oneCikan)};
 const HAKKIMDA = ${js(icerik.hakkimda)};
 const KITAPLAR = ${js(icerik.kitaplar || [])};
+const YAZILAR = ${js(icerik.yazilar || [])};
+const BASINDA = ${js(icerik.basinda || [])};
 `;
 return dosyalar;
 }

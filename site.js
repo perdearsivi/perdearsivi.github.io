@@ -109,14 +109,22 @@ function ara() {
   sayfa.replaceChildren(el("div", { class: "liste" }, el("h1", { style: "margin-bottom:22px" }, "Ara"), giris, izgara, bos));
   giris.focus();
 }
-function hakkimda() {
-  sayfa.replaceChildren(el("div", { class: "liste metin" }, el("h1", {}, "Hakkımda"), ...HAKKIMDA.map(p => el("p", {}, p))));
+const yaziListe = liste => el("ul", { class: "yazilar" }, ...liste.map(y => el("li", {}, el("a", { href: y.adres, target: "_blank", rel: "noopener" },
+  el("span", { class: "isim" }, y.baslik), el("span", { class: "alt" }, [y.kaynak, y.tarih].filter(Boolean).join(", "))))));
+function hakkimda(secili) {
+  const yazilar = typeof YAZILAR === "undefined" ? [] : YAZILAR, basinda = typeof BASINDA === "undefined" ? [] : BASINDA;
+  const b = [["", "Özgeçmiş", () => HAKKIMDA.map(p => el("p", {}, p))],
+    ["yazilarim", "Yazılarım", () => [el("p", { class: "gruptan" }, "Gazete ve haber sitelerinde yayımlanan yazılarım."), yaziListe(yazilar)], yazilar],
+    ["basinda", "Basında", () => [el("p", { class: "gruptan" }, "Hakkımda çıkan haberler."), yaziListe(basinda)], basinda]].filter(x => !x[3] || x[3].length);
+  const acik = b.find(x => x[0] === secili) || b[0];
+  sayfa.replaceChildren(el("div", { class: "liste metin" }, el("h1", {}, "Hakkımda"),
+    el("div", { class: "arac" }, ...b.map(x => el("a", { href: "#hakkimda" + (x[0] && "-" + x[0]), ...(x === acik && { "aria-current": "page" }) }, x[1]))), ...acik[2]()));
 }
 function yonlendir() {
   if (detay.open) detay.close();
   const [, yol = "", secim = ""] = location.hash.match(/^#([a-z]+)-?(.*)$/) || [];
   document.querySelectorAll("nav a").forEach(a => a.hash === "#" + yol ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  ({ videolar, filmler, kitaplar, belgeler: () => belgeler(secim), hakkimda, ara }[yol] || anaSayfa)();
+  ({ videolar, filmler, kitaplar, belgeler: () => belgeler(secim), hakkimda: () => hakkimda(secim), ara }[yol] || anaSayfa)();
   scrollTo(0, 0);
 }
 addEventListener("hashchange", yonlendir);
