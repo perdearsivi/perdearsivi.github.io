@@ -90,6 +90,19 @@ const KITAPLAR = [
     "satis": "https://www.hepsiburada.com/yalniz-yalcin-sahin-pm-HBC0000GECT89"
   },
   {
+    "id": "isyan",
+    "baslik": "İsyan (Yalnız II)",
+    "yazar": "Yalçın Şahin",
+    "tur": "Roman",
+    "yayinevi": "Eks Yayıncılık",
+    "yil": "",
+    "sayfa": 80,
+    "isbn": "",
+    "kapak": "gorseller/kitap-isyan.jpg",
+    "aciklama": "Yalnız’ın devamı. Moskova’dan yolsuzluk dosyalarına uzanan bir acı ile köyde başlayıp İstanbul’da süren bir aşk aynı hikâyede buluşur. Haksızlık büyüdükçe insanlar birbirine kenetlenir ve fırtına yaklaşır.",
+    "satis": "https://www.shopier.com/resulorman/49234129"
+  },
+  {
     "id": "devrim",
     "baslik": "Devrim",
     "yazar": "Yalçın Şahin",
