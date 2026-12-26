@@ -28,6 +28,16 @@ let kitapListesi = typeof KITAPLAR === "undefined" ? [] : KITAPLAR;
 // Eski yönetici uygulaması icerik.js'e kitapları yazmaz; o durumda asıl kaynaktan okunur.
 if (typeof KITAPLAR === "undefined") fetch("icerik.json").then(r => r.json()).then(i => { kitapListesi = i.kitaplar || []; if (location.hash === "#kitaplar") kitaplar(); }).catch(() => {});
 
+// Önce kendi kapağımız görünür; YouTube ancak oynata basınca yüklenir.
+function oynatici(v) {
+  const dugme = el("button", { class: "oynat", "aria-label": v.baslik + " videosunu oynat", onclick: () => {
+    const cerceve = el("iframe", { src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.youtube) + "?autoplay=1&playsinline=1&rel=0&iv_load_policy=3&hl=tr", title: v.baslik, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: "", referrerpolicy: "strict-origin-when-cross-origin" });
+    dugme.replaceWith(cerceve); cerceve.focus({ preventScroll: true });
+  } }, el("img", { src: VIDEO_KAPAK, alt: "" }), el("span", { class: "ucgen" }), v.sure && el("span", { class: "sure" }, v.sure));
+  dugme.querySelector(".ucgen").innerHTML = '<svg width="26" height="30" aria-hidden="true"><path d="M0 0L26 15L0 30Z" fill="currentColor"/></svg>';
+  return dugme;
+}
+
 function ac(tur, id) {
   const kapat = el("button", { class: "kapat", "aria-label": "Kapat", onclick: () => detay.close() }, "×");
   const bilgi = el("div", { class: "bilgi" });
@@ -37,7 +47,7 @@ function ac(tur, id) {
     const v = VIDEOLAR.find(x => x.id === id); if (!v) return;
     baslik = v.baslik;
     ust = el("div", { class: "sahne" }, ...(v.youtube
-      ? [el("iframe", { src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.youtube), title: v.baslik, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: "", referrerpolicy: "strict-origin-when-cross-origin" })]
+      ? [oynatici(v)]
       : [el("img", { src: VIDEO_KAPAK, alt: "" }), el("p", {}, "Video yakında")]));
     bilgi.append(...[el("h2", { id: "detay-baslik" }, baslik), v.aciklama && el("p", {}, v.aciklama), yzNotu(v) && el("p", { class: "yz" }, yzNotu(v)),
       ...serit("Bu videodaki belgeler", BELGELER.filter(b => (v.belgeler || []).includes(b.id)).map(belgeKart))].filter(Boolean));
