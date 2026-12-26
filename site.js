@@ -61,7 +61,10 @@ function ac(tur, id) {
       el("p", {}, b.aciklama), !b.ornek && el("p", {}, el("a", { class: "baglanti", href: "belge/" + b.id + "/" }, "Belgenin kendi sayfası")), ...(b.metin ? [el("h3", {}, "Günümüz Türkçesi"), el("p", {}, b.metin)] : []),
       ...serit("Bu belgenin geçtiği videolar", VIDEOLAR.filter(v => (v.belgeler || []).includes(b.id)).map(videoKart)));
   }
-  detay.replaceChildren(kapat, ust, bilgi);
+  if (tur === "video") { // videonun üstünde × yok; kapatma düğmesi yazının altında
+    kapat.className = "dugme kapat-alt"; kapat.textContent = "Kapat"; bilgi.append(kapat);
+    detay.replaceChildren(ust, bilgi);
+  } else detay.replaceChildren(kapat, ust, bilgi);
   if (!detay.open) detay.showModal();
   detay.scrollTop = 0; kapat.focus({ preventScroll: true });
 }
