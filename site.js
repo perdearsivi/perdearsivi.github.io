@@ -80,15 +80,13 @@ function izleDugmesi(id) {
   d.insertAdjacentHTML("afterbegin", '<svg width="18" height="20" aria-hidden="true"><path d="M0 0L18 10L0 20Z" fill="currentColor"/></svg>');
   return d;
 }
-function slaytlar(o) {
+function slaytlar() {
   const belgeler = BELGELER.filter(b => !b.ornek), kalan = belgeler.slice(1), simdi = new Date();
   const gun = Math.floor((simdi - simdi.getTimezoneOffset() * 6e4) / 864e5), film = VIDEOLAR.find(v => v.youtube && !v.ornek);
   const secilen = [belgeler[0], kalan.length && kalan[gun % kalan.length]].filter(Boolean);
   const kisa = t => t.length <= 210 ? t : t.slice(0, 190).replace(/\s+\S*$/, "") + "…";
   const yazi = (etiket, baslik, metin, ...dugmeler) => el("div", { class: "yazi" }, el(etiket, { class: baslik.length > 40 ? "baslik uzun" : "baslik" }, baslik), el("p", {}, metin), el("div", { class: "dugmeler" }, ...dugmeler));
   return [
-    { ad: o.baslik, icerik: [el("img", { class: "zemin", src: "gorseller/kapak.svg", alt: "" }),
-      yazi("h1", o.baslik, o.metin, o.video && izleDugmesi(o.video), el("a", { class: o.video ? "dugme" : "dugme ana", href: o.donem ? "#belgeler-" + adres(o.donem) : "#belgeler" }, "Belgeleri gör"))] },
     ...secilen.map(b => { const [baslik, metin] = SLAYT_YAZI[b.id] || [b.baslik, kisa(b.aciklama || "")];
       return { ad: b.baslik, icerik: [el("div", { class: "masa" }, el("img", { src: b.gorsel, alt: "" })),
         yazi("h2", baslik, metin, el("button", { class: "dugme ana", onclick: () => ac("belge", b.id) }, "Belgeyi gör"))] }; }),
@@ -137,7 +135,7 @@ function anaSayfa() {
   const bolum = (ad, kartlar) => el("section", {}, el("h2", {}, ad), kartlar.length ? el("div", { class: "serit" }, ...kartlar) : el("p", { class: "yakinda" }, YAKINDA));
   const arsiv = VIDEOLAR.filter(v => !filmMi(v)), film = VIDEOLAR.filter(filmMi);
   const arsivBolumu = bolum("Videolar", arsiv.map(videoKart)), filmBolumu = film.length ? [bolum("Belgesel ve Filmler", film.map(videoKart))] : [];
-  sayfa.replaceChildren(slider(slaytlar(o)),
+  sayfa.replaceChildren(el("h1", { class: "gizli" }, "Perde Arşivi: " + o.baslik), slider(slaytlar()),
     ...(arsiv.length ? [arsivBolumu, ...filmBolumu] : [...filmBolumu, arsivBolumu]), bolum("Belgeler", BELGELER.map(belgeKart)));
 }
 function videoSayfasi(baslik, not, liste, bosYazi) {
