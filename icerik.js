@@ -11,7 +11,7 @@ const VIDEOLAR = [
     "tur": "film",
     "yapayZeka": false,
     "afis": "gorseller/antik-dunya-afis.jpg",
-    "kare": "gorseller/antik-dunya-kare.jpg"
+    "kare": "gorseller/antik-dunya-belgeseli-slider-my4v5q1w.jpg"
   },
   {
     "id": "nefes",
