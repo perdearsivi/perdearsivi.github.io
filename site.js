@@ -72,22 +72,28 @@ detay.addEventListener("click", e => { if (e.target === detay) detay.close(); })
 detay.addEventListener("close", () => detay.replaceChildren());
 
 // Ana sayfadaki slaytlar. İçerik silinirse o slayt kendiliğinden düşer.
-const SLAYT_BELGE = "ataturk-cenaze-filmi-halep-yasagi", SLAYT_VIDEO = "antik-dunya-belgeseli", SLAYT_VIDEO_KARE = "gorseller/antik-dunya-kare.jpg", SLAYT_SURE = 7000;
+// Belge ve video slaytları kendiliğinden seçilir: en son eklenen belge, günün belgesi (her gün değişir), en son eklenen video.
+const SLAYT_SURE = 7000, SLAYT_KARE = { "antik-dunya-belgeseli": "gorseller/antik-dunya-kare.jpg" };
+const SLAYT_YAZI = { "ataturk-cenaze-filmi-halep-yasagi": ["Halep’te yasaklanan cenaze filmi", "Belgeye göre, Atatürk’ün cenaze töreni filmi büyük ilgi görünce Fransız delegesi gösterimi engelledi."] };
 function izleDugmesi(id) {
   const d = el("button", { class: "dugme ana", onclick: () => ac("video", id) }, "İzle");
   d.insertAdjacentHTML("afterbegin", '<svg width="18" height="20" aria-hidden="true"><path d="M0 0L18 10L0 20Z" fill="currentColor"/></svg>');
   return d;
 }
 function slaytlar(o) {
-  const belge = BELGELER.find(b => b.id === SLAYT_BELGE) || BELGELER[0], film = VIDEOLAR.find(v => v.id === SLAYT_VIDEO);
-  const yazi = (etiket, baslik, metin, ...dugmeler) => el("div", { class: "yazi" }, el(etiket, { class: "baslik" }, baslik), el("p", {}, metin), el("div", { class: "dugmeler" }, ...dugmeler));
+  const belgeler = BELGELER.filter(b => !b.ornek), kalan = belgeler.slice(1), simdi = new Date();
+  const gun = Math.floor((simdi - simdi.getTimezoneOffset() * 6e4) / 864e5), film = VIDEOLAR.find(v => v.youtube && !v.ornek);
+  const secilen = [belgeler[0], kalan.length && kalan[gun % kalan.length]].filter(Boolean);
+  const kisa = t => t.length <= 210 ? t : t.slice(0, 190).replace(/\s+\S*$/, "") + "…";
+  const yazi = (etiket, baslik, metin, ...dugmeler) => el("div", { class: "yazi" }, el(etiket, { class: baslik.length > 40 ? "baslik uzun" : "baslik" }, baslik), el("p", {}, metin), el("div", { class: "dugmeler" }, ...dugmeler));
   return [
     { ad: o.baslik, icerik: [el("img", { class: "zemin", src: "gorseller/kapak.svg", alt: "" }),
       yazi("h1", o.baslik, o.metin, o.video && izleDugmesi(o.video), el("a", { class: o.video ? "dugme" : "dugme ana", href: o.donem ? "#belgeler-" + adres(o.donem) : "#belgeler" }, "Belgeleri gör"))] },
-    belge && { ad: belge.baslik, icerik: [el("div", { class: "masa" }, el("img", { src: belge.gorsel, alt: "" })),
-      yazi("h2", belge.id === SLAYT_BELGE ? "Halep’te yasaklanan cenaze filmi" : belge.baslik, belge.id === SLAYT_BELGE ? "Belgeye göre, Atatürk’ün cenaze töreni filmi büyük ilgi görünce Fransız delegesi gösterimi engelledi." : belge.aciklama, el("button", { class: "dugme ana", onclick: () => ac("belge", belge.id) }, "Belgeyi gör"))] },
-    film && { ad: film.baslik, icerik: [el("img", { class: "zemin kare", src: SLAYT_VIDEO_KARE, alt: "" }),
-      yazi("h2", "Antik Dünya Belgeseli", film.aciklama, izleDugmesi(film.id))] }
+    ...secilen.map(b => { const [baslik, metin] = SLAYT_YAZI[b.id] || [b.baslik, kisa(b.aciklama || "")];
+      return { ad: b.baslik, icerik: [el("div", { class: "masa" }, el("img", { src: b.gorsel, alt: "" })),
+        yazi("h2", baslik, metin, el("button", { class: "dugme ana", onclick: () => ac("belge", b.id) }, "Belgeyi gör"))] }; }),
+    film && { ad: film.baslik, icerik: [el("img", { class: "zemin kare", src: SLAYT_KARE[film.id] || film.kapak || VIDEO_KAPAK, alt: "" }),
+      yazi("h2", film.baslik, film.aciklama || "", izleDugmesi(film.id))] }
   ].filter(Boolean);
 }
 let sliderDurdur = () => {};

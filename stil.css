@@ -37,6 +37,7 @@ nav svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-wi
 .masa{background:radial-gradient(circle at 74% 42%,#5a3a22,#21140f 46%,var(--zemin) 74%)}
 .masa img{position:absolute;left:55%;top:9%;width:clamp(330px,34vw,600px);transform:rotate(5deg);box-shadow:0 30px 80px #000c,0 2px 6px #0008;filter:sepia(.22)}
 .slayt:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--zemin) 25%,#0d0a0acc 38%,transparent 52%),linear-gradient(0deg,var(--zemin),transparent 24%),linear-gradient(#0d0a0acc,transparent 18%)}
+.slayt .uzun{font-size:clamp(28px,2.7vw,48px)!important;line-height:1.12}
 .yazi{position:relative;z-index:1;width:min(590px,43vw)}
 .slayt .baslik{font-size:clamp(42px,5vw,80px);line-height:1.04;letter-spacing:-.02em;padding:0}.slayt h2.baslik{font-size:clamp(36px,4vw,66px)}
 .slayt p{font-size:clamp(18px,1.5vw,22px);margin:20px 0 28px;color:#dccfbb;max-width:460px}
