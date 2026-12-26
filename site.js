@@ -114,7 +114,7 @@ const yaziListe = liste => el("ul", { class: "yazilar" }, ...liste.map(y => el("
 function hakkimda(secili) {
   const yazilar = typeof YAZILAR === "undefined" ? [] : YAZILAR;
   const b = [["", "Özgeçmiş", () => HAKKIMDA.map(p => el("p", {}, p))],
-    ["yazilarim", "Yazılarım", () => [el("p", { class: "gruptan" }, "Gazete ve haber sitelerinde yayımlanan yazılarım."), yaziListe(yazilar)], yazilar]].filter(x => !x[3] || x[3].length);
+    ["yazilarim", "Yazılarım", () => [el("p", { class: "gruptan" }, "Sinema tarihi yazılarımı köşelerimde okuyabilirsin."), yaziListe(yazilar)], yazilar]].filter(x => !x[3] || x[3].length);
   const acik = b.find(x => x[0] === secili) || b[0];
   sayfa.replaceChildren(el("div", { class: "liste metin" }, el("h1", {}, "Hakkımda"),
     el("div", { class: "arac" }, ...b.map(x => el("a", { href: "#hakkimda" + (x[0] && "-" + x[0]), ...(x === acik && { "aria-current": "page" }) }, x[1]))), ...acik[2]()));
