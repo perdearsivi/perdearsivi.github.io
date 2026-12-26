@@ -51,7 +51,7 @@ const adresler = [KOK];
 adresler.push(sayfa({
   yol: "hakkimda/", bolum: "hakkimda", baslik: "Yalçın Şahin", ozet: icerik.hakkimda[0] || "Yalçın Şahin", resim: "gorseller/paylasim.png",
   veri: { "@type": "ProfilePage", mainEntity: { "@type": "Person", name: "Yalçın Şahin" } },
-  govde: () => `<h1>Hakkımda</h1>\n` + icerik.hakkimda.map(p => `<p>${k(p)}</p>`).join("\n") + yaziListesi("Yazılarım", icerik.yazilar) + yaziListesi("Basında", icerik.basinda)
+  govde: () => `<h1>Hakkımda</h1>\n` + icerik.hakkimda.map(p => `<p>${k(p)}</p>`).join("\n") + yaziListesi("Yazılarım", icerik.yazilar)
 }));
 for (const b of icerik.belgeler.filter(b => !b.ornek)) adresler.push(sayfa({
   yol: `belge/${b.id}/`, bolum: "belgeler", baslik: b.baslik + (b.tarih ? ` (${b.tarih})` : ""), ozet: b.aciklama, resim: b.kucuk || b.gorsel,
@@ -83,7 +83,6 @@ const ONE_CIKAN = ${js(icerik.oneCikan)};
 const HAKKIMDA = ${js(icerik.hakkimda)};
 const KITAPLAR = ${js(icerik.kitaplar || [])};
 const YAZILAR = ${js(icerik.yazilar || [])};
-const BASINDA = ${js(icerik.basinda || [])};
 `;
 return dosyalar;
 }

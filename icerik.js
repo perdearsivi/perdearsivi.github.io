@@ -157,17 +157,3 @@ const YAZILAR = [
     "adres": "https://www.birebirtv.com.tr/kategori/yalcin-sahin"
   }
 ];
-const BASINDA = [
-  {
-    "baslik": "Yalçın Şahin Türk ve Dünya Sinemasını Değerlendirdi",
-    "kaynak": "Batı Yakası TV",
-    "tarih": "14 Ekim 2024",
-    "adres": "https://batiyakasitv.com/yalcin-sahin-turk-ve-dunya-sinemasini-degerlendirdi/"
-  },
-  {
-    "baslik": "Sinema Atölyesi’nde Önce Kitap Sonra Film",
-    "kaynak": "Gazete Kampüs",
-    "tarih": "",
-    "adres": "https://gazete.kastamonu.edu.tr/index.php/sinema-atolyesinde-once-kitap-sonra-film/"
-  }
-];
