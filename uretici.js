@@ -5,7 +5,7 @@ const KOK = icerik.adres, dosyalar = {};
 const k = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const kisalt = s => s.length <= 155 ? s : s.slice(0, 152).replace(/\s+\S*$/, "") + "…";
 
-function sayfa({ yol, baslik, ozet, resim, govde, veri }) {
+function sayfa({ yol, bolum, baslik, ozet, resim, govde, veri }) {
   const ust = "../".repeat(yol.split("/").length - 1), adres = KOK + yol;
   dosyalar[yol + "index.html"] = `<!DOCTYPE html>
 <html lang="tr">
@@ -28,13 +28,14 @@ function sayfa({ yol, baslik, ozet, resim, govde, veri }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Gelasio:wght@700&display=swap">
-<link rel="stylesheet" href="${ust}stil.css?v=11">
+<link rel="stylesheet" href="${ust}stil.css?v=12">
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...veri, url: adres }).replace(/</g, "\\u003c")}</script>
 </head>
 <body>
 <header>
   <a class="ad" href="${ust}">Perde Arşivi</a>
-  <nav><a href="${ust}#videolar">Videolar</a><a href="${ust}#belgeler">Belgeler</a><a href="${ust}#filmler">Belgesel ve Filmler</a><a href="${ust}#kitaplar">Kitaplar</a><a href="${ust}#hakkimda">Hakkımda</a></nav>
+  <nav aria-label="Bölümler"><a href="${ust}#videolar"${bolum === "videolar" ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg><span>Videolar</span></a><a href="${ust}#belgeler"${bolum === "belgeler" ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span>Belgeler</span></a><a href="${ust}#filmler"${bolum === "filmler" ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg><span>Belgesel ve Filmler</span></a><a href="${ust}#kitaplar"${bolum === "kitaplar" ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v14"/></svg><span>Kitaplar</span></a><a href="${ust}#hakkimda"${bolum === "hakkimda" ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg><span>Hakkımda</span></a></nav>
+  <a class="ara" href="${ust}#ara" aria-label="Ara"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M17 17L24 24"/></svg></a>
 </header>
 <main class="liste metin">
 ${govde(ust)}
@@ -47,12 +48,12 @@ ${govde(ust)}
 
 const adresler = [KOK];
 adresler.push(sayfa({
-  yol: "hakkimda/", baslik: "Yalçın Şahin", ozet: icerik.hakkimda[0] || "Yalçın Şahin", resim: "gorseller/paylasim.png",
+  yol: "hakkimda/", bolum: "hakkimda", baslik: "Yalçın Şahin", ozet: icerik.hakkimda[0] || "Yalçın Şahin", resim: "gorseller/paylasim.png",
   veri: { "@type": "ProfilePage", mainEntity: { "@type": "Person", name: "Yalçın Şahin" } },
   govde: () => `<h1>Hakkımda</h1>\n` + icerik.hakkimda.map(p => `<p>${k(p)}</p>`).join("\n")
 }));
 for (const b of icerik.belgeler.filter(b => !b.ornek)) adresler.push(sayfa({
-  yol: `belge/${b.id}/`, baslik: b.baslik + (b.tarih ? ` (${b.tarih})` : ""), ozet: b.aciklama, resim: b.kucuk || b.gorsel,
+  yol: `belge/${b.id}/`, bolum: "belgeler", baslik: b.baslik + (b.tarih ? ` (${b.tarih})` : ""), ozet: b.aciklama, resim: b.kucuk || b.gorsel,
   veri: { "@type": "ArchiveComponent", name: b.baslik, description: b.aciklama, image: KOK + b.gorsel, inLanguage: "tr", ...(b.kaynak && { holdingArchive: { "@type": "ArchiveOrganization", name: b.kaynak } }) },
   govde: ust => `<h1>${k(b.baslik)}</h1>
 <dl>${[["Dönem", b.donem], ["Tarih", b.tarih], ["Kaynak", b.kaynak], ["Arşiv kodu", b.kod]].filter(x => x[1]).map(([a, d]) => `<dt>${a}</dt><dd>${k(d)}</dd>`).join("")}</dl>
@@ -60,7 +61,7 @@ for (const b of icerik.belgeler.filter(b => !b.ornek)) adresler.push(sayfa({
 <a class="tamboy" href="${ust}${b.gorsel}"><img src="${ust}${b.gorsel}" alt="${k(b.baslik)}, belgenin taranmış görüntüsü"></a>`
 }));
 for (const b of icerik.kitaplar || []) adresler.push(sayfa({
-  yol: `kitap/${b.id}/`, baslik: `${b.baslik}, ${b.yazar}`, ozet: b.aciklama, resim: b.kapak,
+  yol: `kitap/${b.id}/`, bolum: "kitaplar", baslik: `${b.baslik}, ${b.yazar}`, ozet: b.aciklama, resim: b.kapak,
   veri: { "@type": "Book", name: b.baslik, author: { "@type": "Person", name: b.yazar }, description: b.aciklama, image: KOK + b.kapak, inLanguage: "tr", genre: b.tur, ...(b.yayinevi && { publisher: { "@type": "Organization", name: b.yayinevi } }), ...(b.isbn && { isbn: b.isbn }), ...(b.sayfa && { numberOfPages: b.sayfa }), ...(b.yil && { datePublished: String(b.yil) }) },
   govde: ust => `<div class="kitap"><img src="${ust}${b.kapak}" alt="${k(b.baslik)} kitabının kapağı">
 <div><h1>${k(b.baslik)}</h1>
