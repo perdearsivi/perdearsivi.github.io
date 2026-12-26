@@ -25,6 +25,18 @@ const VIDEOLAR = [
 ];
 const BELGELER = [
   {
+    "id": "isgal-istanbul-unda-alman-filmlerine-yasak",
+    "baslik": "İşgal İstanbul’unda Alman Filmlerine Yasak",
+    "donem": "Osmanlı",
+    "tarih": "24 Mart 1919",
+    "kaynak": "Devlet Arşivleri, Osmanlı Arşivi",
+    "kod": "DH.EUM.AYŞ. 2-2",
+    "metin": "",
+    "aciklama": "Beyoğlu’ndaki İtilaf Kuvvetleri kumandanı General Wilson’un emriyle sinemalarda Alman, Avusturya, Macar ve Bulgar filmlerinin gösterilmesi yasaklandı.",
+    "gorsel": "gorseller/isgal-istanbul-unda-alman-filmlerine-yasak-my4t7k8y.jpg",
+    "kucuk": "gorseller/isgal-istanbul-unda-alman-filmlerine-yasak-my4t7k8y-kucuk.jpg"
+  },
+  {
     "id": "kore-turk-filmciler",
     "baslik": "Kore’deki Türk Tugayının İki Türk Filmci İstemesi",
     "donem": "Cumhuriyet",
