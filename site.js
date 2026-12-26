@@ -71,18 +71,67 @@ function ac(tur, id) {
 detay.addEventListener("click", e => { if (e.target === detay) detay.close(); });
 detay.addEventListener("close", () => detay.replaceChildren());
 
+// Ana sayfadaki slaytlar. İçerik silinirse o slayt kendiliğinden düşer.
+const SLAYT_BELGE = "ataturk-cenaze-filmi-halep-yasagi", SLAYT_VIDEO = "antik-dunya-belgeseli", SLAYT_VIDEO_KARE = "gorseller/antik-dunya-kare.jpg", SLAYT_SURE = 7000;
+function izleDugmesi(id) {
+  const d = el("button", { class: "dugme ana", onclick: () => ac("video", id) }, "İzle");
+  d.insertAdjacentHTML("afterbegin", '<svg width="18" height="20" aria-hidden="true"><path d="M0 0L18 10L0 20Z" fill="currentColor"/></svg>');
+  return d;
+}
+function slaytlar(o) {
+  const belge = BELGELER.find(b => b.id === SLAYT_BELGE) || BELGELER[0], film = VIDEOLAR.find(v => v.id === SLAYT_VIDEO);
+  const yazi = (etiket, baslik, metin, ...dugmeler) => el("div", { class: "yazi" }, el(etiket, { class: "baslik" }, baslik), el("p", {}, metin), el("div", { class: "dugmeler" }, ...dugmeler));
+  return [
+    { ad: o.baslik, icerik: [el("img", { class: "zemin", src: "gorseller/kapak.svg", alt: "" }),
+      yazi("h1", o.baslik, o.metin, o.video && izleDugmesi(o.video), el("a", { class: o.video ? "dugme" : "dugme ana", href: o.donem ? "#belgeler-" + adres(o.donem) : "#belgeler" }, "Belgeleri gör"))] },
+    belge && { ad: belge.baslik, icerik: [el("div", { class: "masa" }, el("img", { src: belge.gorsel, alt: "" })),
+      yazi("h2", belge.id === SLAYT_BELGE ? "Halep’te yasaklanan cenaze filmi" : belge.baslik, belge.id === SLAYT_BELGE ? "Belgeye göre, Atatürk’ün cenaze töreni filmi büyük ilgi görünce Fransız delegesi gösterimi engelledi." : belge.aciklama, el("button", { class: "dugme ana", onclick: () => ac("belge", belge.id) }, "Belgeyi gör"))] },
+    film && { ad: film.baslik, icerik: [el("img", { class: "zemin kare", src: SLAYT_VIDEO_KARE, alt: "" }),
+      yazi("h2", "Antik Dünya Belgeseli", film.aciklama, izleDugmesi(film.id))] }
+  ].filter(Boolean);
+}
+let sliderDurdur = () => {};
+function slider(liste) {
+  sliderDurdur();
+  const azHareket = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let sira = 0, gecen = 0, onceki = 0, durdu = azHareket, bekle = false, kare = 0, basla = null;
+  const ok = (ad, yon, yol) => { const d = el("button", { class: "ok", "aria-label": ad, onclick: () => git(sira + yon) }); d.innerHTML = `<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="${yol}"/></svg>`; return d; };
+  const parca = liste.map((s, i) => el("div", { class: "slayt", role: "group", "aria-label": `${i + 1} / ${liste.length}: ${s.ad}` }, ...s.icerik));
+  const cizgi = liste.map((s, i) => el("button", { class: "cizgi", "aria-label": `${i + 1}. slayt: ${s.ad}`, onclick: () => git(i) }, el("i")));
+  const dur = el("button", { class: "ok", onclick: () => { durdu = !durdu; ciz(); } });
+  const kutu = el("div", { class: "slider", role: "region", "aria-roledescription": "slayt gösterisi", "aria-label": "Öne çıkanlar" }, ...parca,
+    el("div", { class: "kumanda" }, ok("Önceki slayt", -1, "M15 5l-7 7 7 7"), el("div", { class: "cizgiler" }, ...cizgi), ok("Sonraki slayt", 1, "M9 5l7 7-7 7"), dur));
+  function ciz() {
+    parca.forEach((p, i) => { p.classList.toggle("acik", i === sira); p.inert = i !== sira; });
+    cizgi.forEach((c, i) => { i === sira ? c.setAttribute("aria-current", "true") : c.removeAttribute("aria-current"); c.firstChild.style.transform = `scaleX(${i < sira || (i === sira && durdu) ? 1 : 0})`; });
+    dur.setAttribute("aria-label", durdu ? "Slaytları döndür" : "Slaytları durdur");
+    dur.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="${durdu ? "M7 5l12 7-12 7z" : "M8 5v14M16 5v14"}"/></svg>`;
+  }
+  function git(i) { sira = (i + liste.length) % liste.length; gecen = 0; ciz(); }
+  function adim(t) {
+    const fark = Math.min(t - onceki, 100); onceki = t;
+    if (!durdu && !bekle && !detay.open) { gecen += fark; if (gecen >= SLAYT_SURE) git(sira + 1); cizgi[sira].firstChild.style.transform = `scaleX(${gecen / SLAYT_SURE})`; }
+    kare = requestAnimationFrame(adim);
+  }
+  kutu.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") bekle = true; });
+  kutu.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") bekle = false; });
+  kutu.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) bekle = true; });
+  kutu.addEventListener("focusout", () => bekle = false);
+  kutu.addEventListener("keydown", e => { if (e.key === "ArrowLeft") git(sira - 1); if (e.key === "ArrowRight") git(sira + 1); });
+  kutu.addEventListener("touchstart", e => { basla = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+  kutu.addEventListener("touchend", e => { if (!basla) return; const x = e.changedTouches[0].clientX - basla[0], y = e.changedTouches[0].clientY - basla[1]; basla = null; if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.4) git(sira + (x < 0 ? 1 : -1)); });
+  ciz(); kare = requestAnimationFrame(t => { onceki = t; adim(t); });
+  sliderDurdur = () => cancelAnimationFrame(kare);
+  return kutu;
+}
+
 const YAKINDA = "İlk arşiv videosu yakında burada.";
 function anaSayfa() {
   const o = ONE_CIKAN;
   const bolum = (ad, kartlar) => el("section", {}, el("h2", {}, ad), kartlar.length ? el("div", { class: "serit" }, ...kartlar) : el("p", { class: "yakinda" }, YAKINDA));
   const arsiv = VIDEOLAR.filter(v => !filmMi(v)), film = VIDEOLAR.filter(filmMi);
   const arsivBolumu = bolum("Videolar", arsiv.map(videoKart)), filmBolumu = film.length ? [bolum("Belgesel ve Filmler", film.map(videoKart))] : [];
-  const izle = el("button", { class: "dugme ana", onclick: () => ac("video", o.video) }, "İzle");
-  izle.insertAdjacentHTML("afterbegin", '<svg width="18" height="20" aria-hidden="true"><path d="M0 0L18 10L0 20Z" fill="currentColor"/></svg>');
-  sayfa.replaceChildren(
-    el("div", { class: "tanitim" }, el("img", { src: "gorseller/kapak.svg", alt: "" }),
-      el("div", {}, el("h1", {}, o.baslik), el("p", {}, o.metin),
-        el("div", { class: "dugmeler" }, o.video && izle, el("a", { class: o.video ? "dugme" : "dugme ana", href: o.donem ? "#belgeler-" + adres(o.donem) : "#belgeler" }, "Belgeleri gör")))),
+  sayfa.replaceChildren(slider(slaytlar(o)),
     ...(arsiv.length ? [arsivBolumu, ...filmBolumu] : [...filmBolumu, arsivBolumu]), bolum("Belgeler", BELGELER.map(belgeKart)));
 }
 function videoSayfasi(baslik, not, liste, bosYazi) {
