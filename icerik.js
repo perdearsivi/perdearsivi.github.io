@@ -9,7 +9,9 @@ const VIDEOLAR = [
     "aciklama": "Yalçın Şahin’in yönettiği belgesel.",
     "belgeler": [],
     "tur": "film",
-    "yapayZeka": false
+    "yapayZeka": false,
+    "afis": "gorseller/antik-dunya-afis.jpg",
+    "kare": "gorseller/antik-dunya-kare.jpg"
   },
   {
     "id": "nefes",
@@ -82,7 +84,9 @@ const BELGELER = [
     "metin": "",
     "aciklama": "Dahiliye Vekâleti’nin Başvekâlete bildirdiğine göre, Atatürk’ün cenaze törenini gösteren film Halep’te halktan büyük ilgi görünce Fransız delegesi gösterimi engelledi.",
     "gorsel": "gorseller/ataturk-un-cenaze-ait-goruntulerinin-yasaklanmasi-my34v95j.jpg",
-    "kucuk": "gorseller/ataturk-un-cenaze-ait-goruntulerinin-yasaklanmasi-my34v95j-kucuk.jpg"
+    "kucuk": "gorseller/ataturk-un-cenaze-ait-goruntulerinin-yasaklanmasi-my34v95j-kucuk.jpg",
+    "slaytBaslik": "Halep’te yasaklanan cenaze filmi",
+    "slaytMetin": "Belgeye göre, Atatürk’ün cenaze töreni filmi büyük ilgi görünce Fransız delegesi gösterimi engelledi."
   },
   {
     "id": "ogretici-filmler-kanunu",
@@ -191,3 +195,10 @@ const YAZILAR = [
     "adres": "https://www.birebirtv.com.tr/kategori/yalcin-sahin"
   }
 ];
+const SLIDER = {
+  "sure": 7,
+  "son": true,
+  "gun": true,
+  "video": true,
+  "sabit": []
+};

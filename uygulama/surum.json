@@ -6,9 +6,9 @@
     "sha256": "c4062e58e630e1c0a6e8ac2094a808b774c2bb43ac24389ab61facfced4ef311"
   },
   "yonetici": {
-    "kod": 9,
-    "surum": "1.8",
+    "kod": 10,
+    "surum": "1.9",
     "dosya": "perde-arsivi-yonetici.apk",
-    "sha256": "c14e9638454440748d31d114caeae8017f0bd7beb400dfc1100e3f820f5c6bef"
+    "sha256": "dc71e0263d7ddd3c90033df6d4c03f9c65fdb7f1a5bb9f585ca0a8d05cbb4d44"
   }
 }
