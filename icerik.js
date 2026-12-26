@@ -88,6 +88,19 @@ const KITAPLAR = [
     "kapak": "gorseller/kitap-yalniz.jpg",
     "aciklama": "Ahmet, haksızlığa göz yumamayan bir adamdır. Merhametini kaybetmeden adaleti ararken hem güçlülerle hem de kendi yalnızlığıyla yüzleşir. Yalnız, aşkın ve vicdanın sınandığı bir hayat mücadelesinin romanı.",
     "satis": "https://www.hepsiburada.com/yalniz-yalcin-sahin-pm-HBC0000GECT89"
+  },
+  {
+    "id": "devrim",
+    "baslik": "Devrim",
+    "yazar": "Yalçın Şahin",
+    "tur": "Roman",
+    "yayinevi": "Artshop Yayıncılık",
+    "yil": "",
+    "sayfa": 63,
+    "isbn": "9786256731752",
+    "kapak": "gorseller/kitap-devrim.jpg",
+    "aciklama": "Darbeyle kurulan bir düzen halkın sesini kısmıştır. Kaan ile Kübra’nın yaktığı kıvılcım, kısa sürede bütün bir ülkenin özgürlük arayışına dönüşür. Devrim, adaleti ve demokrasiyi halkın iradesinde arayan bir siyasi kurgu.",
+    "satis": "https://www.hepsiburada.com/devrim-yalcin-sahin-pm-HBC0000GECKXM"
   }
 ];
 const YAZILAR = [
