@@ -32,6 +32,42 @@
   ],
   "belgeler": [
     {
+      "id": "kore-turk-filmciler",
+      "baslik": "Kore’deki Türk Tugayının İki Türk Filmci İstemesi",
+      "donem": "Cumhuriyet",
+      "tarih": "10 Şubat 1951",
+      "kaynak": "Devlet Arşivleri",
+      "kod": "110-9-1-15 / 12-0-25",
+      "gorsel": "gorseller/kore-turk-filmciler-1951.jpg",
+      "kucuk": "gorseller/kore-turk-filmciler-1951-kucuk.jpg",
+      "metin": "6 Şubat 1951’de Genelkurmay Başkanlığı, Kore Türk Tugayına ve Tokyo’daki irtibat heyetine şifreli telsiz gönderir. Dünya kamuoyunda uyanan etkinin uzun süre canlı kalması için Kore’de bulunan bir sivil ve iki asker Amerikalı sinema muhabirinden yararlanılarak film çektirilmesini ister. Tugaydan Yazıcı imzalı cevap 10 Şubat’ta gelir: Amerikan filmcileri yalnızca yolları ve yol yakınındaki harekâtı çekebilmektedir. Türk birlikleri ise çok sarp, kayalık dağlarda savaşmaktadır. Filmciler buralara çıkamadığı için asıl harekât filme alınamamaktadır. Bunu sağlamak için makineleriyle birlikte iki Türk filmcinin gönderilmesi istenir.",
+      "aciklama": "Genelkurmay, Kore’deki Türk birliklerinin Amerikalı sinema muhabirlerine çektirilmesini istedi. Tugay, onların dağlara çıkamadığını bildirip Türkiye’den iki filmci talep etti."
+    },
+    {
+      "id": "rio-elciligi-tanitim-filmleri",
+      "baslik": "Rio Büyükelçisinin Türkiye’yi Tanıtan Filmler Hakkındaki Yazısı",
+      "donem": "Cumhuriyet",
+      "tarih": "6 Kasım 1947",
+      "kaynak": "Devlet Arşivleri",
+      "kod": "512 / 2690-18651-13",
+      "gorsel": "gorseller/rio-elciligi-tanitim-filmleri-1947.jpg",
+      "kucuk": "gorseller/rio-elciligi-tanitim-filmleri-1947-kucuk.jpg",
+      "metin": "Büyükelçi, Dışişleri Bakanlığına yazdığı dört sayfalık yazıda yabancı devletlerin filmlerle nasıl propaganda yaptığını hatırlatır ve sinemanın basından çok daha önemli olduğunu söyler. Basın ve Yayın Genel Müdürlüğünün gönderdiği üç parçalık Ankara-Bolu-İstanbul seyahati filmi Brezilya’da denenir. Elçiliğe göre film fotoğrafçılık bakımından güzeldir. Ancak tahta sabanla çift süren kadın, köy düğünü ve harap cami kapısı gibi görüntüler, seyircide modern Türkiye hakkında yanlış fikir uyandırabilir. Bu yüzden film gösterilmez, iadesine karar verilir. Büyükelçi bunun yerine Atatürk’ün hayatını ve cenaze törenini, İnönü’nün Lozan’daki çalışmalarını, bayramları, İstanbul’u, fabrikaları, köy enstitülerini ve doktor, hâkim, avukat kadınları anlatan filmler ister. Filmlerin Fransızca ya da İngilizce açıklamalı olmasını önerir.",
+      "aciklama": "Rio de Janeiro Büyükelçiliği, Ankara’dan gelen tanıtım filmini Türkiye hakkında yanlış fikir vereceği gerekçesiyle göstermeyip geri göndermeye karar verdi ve yeni filmler istedi."
+    },
+    {
+      "id": "gazi-ciftlikleri-filmi",
+      "baslik": "Gazi’nin Çiftliklerini Anlatan Filmin Halka Gösterilmesi",
+      "donem": "Cumhuriyet",
+      "tarih": "5 Ekim 1929",
+      "kaynak": "Devlet Arşivleri, Cumhuriyet Arşivi",
+      "kod": "490-1-0-0 / 1-3-9",
+      "gorsel": "gorseller/gazi-ciftlikleri-filmi-1929.jpg",
+      "kucuk": "gorseller/gazi-ciftlikleri-filmi-1929-kucuk.jpg",
+      "metin": "Türk Ocakları Merkez Heyeti, Cumhuriyet Halk Fırkası Genel Sekreterliğinin 29 Eylül 1929 tarihli yazısına cevap verir. Gazi Hazretlerinin çiftliklerinin geçirdiği aşamaları ve nasıl bayındır hâle geldiğini gösteren filmin getirtilerek halka gösterilmesi için teşvikte bulunulması ocaklara duyurulmuştur.",
+      "aciklama": "Türk Ocakları, Gazi Mustafa Kemal’in çiftliklerinin geçirdiği gelişmeyi gösteren filmin getirtilip halka gösterilmesini teşvik etmeleri için bütün ocaklarına yazı gönderdi."
+    },
+    {
       "id": "ataturk-cenaze-filmi-halep-yasagi",
       "baslik": "Atatürk’ün Cenaze Töreni Filminin Halep’te Yasaklanması",
       "donem": "Cumhuriyet",
